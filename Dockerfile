@@ -1,17 +1,24 @@
 FROM python:3.11-slim
-
 WORKDIR /app
 
 # Install dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application code and model
+# Copy application code
 COPY app/ app/
-COPY model.ubj .
+COPY templates/ templates/
+COPY raw_test/ raw_test/
 
-# Expose FastAPI port only — Streamlit runs locally for demos
-EXPOSE 8000
+# Copy both model files — both are required at runtime
+COPY model_cibil.ubj .
+COPY model_synthetic.ubj .
 
-# Run FastAPI with uvicorn
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Create reports directory for PDF generation at runtime
+RUN mkdir -p reports
+
+# Cloud Run requires port 8080
+EXPOSE 8080
+
+# Run FastAPI with uvicorn on port 8080
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
