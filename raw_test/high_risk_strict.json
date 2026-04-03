@@ -1,0 +1,579 @@
+{
+  "status": "READY",
+  "data": [
+    {
+      "fipID": "setu-fip-2",
+      "accounts": [
+        {
+          "data": {
+            "account": {
+              "linkedAccRef": "test-ref-001",
+              "maskedAccNumber": "XXXXXXXX1234",
+              "type": "deposit",
+              "version": "2.0.0",
+              "transactions": {
+                "startDate": "2024-10-01",
+                "endDate": "2025-03-27",
+                "transaction": [
+                  {
+                    "amount": "15462.00",
+                    "currentBalance": "23462.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/789789789/SMALL WORK/HDFC/55555555",
+                    "reference": "665580549",
+                    "transactionTimestamp": "2024-10-01T10:00:00+00:00",
+                    "txnId": "UAYW15452920111461",
+                    "type": "CREDIT",
+                    "valueDate": "2024-10-02"
+                  },
+                  {
+                    "amount": "8000.00",
+                    "currentBalance": "15462.00",
+                    "mode": "NACH",
+                    "narration": "NACH/DE/REF/BAJAJ FINANCE EMI/HDFC/66666666",
+                    "reference": "528029643",
+                    "transactionTimestamp": "2024-10-04T12:00:00+00:00",
+                    "txnId": "MXYF82818332883346",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-05"
+                  },
+                  {
+                    "amount": "12490.00",
+                    "currentBalance": "27952.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/789789789/SMALL WORK/HDFC/55555555",
+                    "reference": "171612516",
+                    "transactionTimestamp": "2024-10-31T10:00:00+00:00",
+                    "txnId": "PSED75254058270644",
+                    "type": "CREDIT",
+                    "valueDate": "2024-11-01"
+                  },
+                  {
+                    "amount": "8000.00",
+                    "currentBalance": "19952.00",
+                    "mode": "NACH",
+                    "narration": "NACH/DE/REF/BAJAJ FINANCE EMI/HDFC/66666666",
+                    "reference": "245237251",
+                    "transactionTimestamp": "2024-11-03T12:00:00+00:00",
+                    "txnId": "TVVD08815576324402",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-04"
+                  },
+                  {
+                    "amount": "19965.00",
+                    "currentBalance": "39917.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/789789789/SMALL WORK/HDFC/55555555",
+                    "reference": "367663192",
+                    "transactionTimestamp": "2024-11-30T10:00:00+00:00",
+                    "txnId": "KPLU91628312180969",
+                    "type": "CREDIT",
+                    "valueDate": "2024-12-01"
+                  },
+                  {
+                    "amount": "8000.00",
+                    "currentBalance": "31917.00",
+                    "mode": "NACH",
+                    "narration": "NACH/DE/REF/BAJAJ FINANCE EMI/HDFC/66666666",
+                    "reference": "935679612",
+                    "transactionTimestamp": "2024-12-03T12:00:00+00:00",
+                    "txnId": "XOMN26098278869001",
+                    "type": "DEBIT",
+                    "valueDate": "2024-12-04"
+                  },
+                  {
+                    "amount": "15070.00",
+                    "currentBalance": "46987.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/789789789/SMALL WORK/HDFC/55555555",
+                    "reference": "585604507",
+                    "transactionTimestamp": "2024-12-30T10:00:00+00:00",
+                    "txnId": "OUJA17045680568225",
+                    "type": "CREDIT",
+                    "valueDate": "2024-12-31"
+                  },
+                  {
+                    "amount": "8000.00",
+                    "currentBalance": "38987.00",
+                    "mode": "NACH",
+                    "narration": "NACH/DE/REF/BAJAJ FINANCE EMI/HDFC/66666666",
+                    "reference": "944913878",
+                    "transactionTimestamp": "2025-01-02T12:00:00+00:00",
+                    "txnId": "RJPL26421211673048",
+                    "type": "DEBIT",
+                    "valueDate": "2025-01-03"
+                  },
+                  {
+                    "amount": "13704.00",
+                    "currentBalance": "52691.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/789789789/SMALL WORK/HDFC/55555555",
+                    "reference": "702691442",
+                    "transactionTimestamp": "2025-01-29T10:00:00+00:00",
+                    "txnId": "JPWH29471122096078",
+                    "type": "CREDIT",
+                    "valueDate": "2025-01-30"
+                  },
+                  {
+                    "amount": "8000.00",
+                    "currentBalance": "44691.00",
+                    "mode": "NACH",
+                    "narration": "NACH/DE/REF/BAJAJ FINANCE EMI/HDFC/66666666",
+                    "reference": "874122338",
+                    "transactionTimestamp": "2025-02-01T12:00:00+00:00",
+                    "txnId": "ILSN56955332310919",
+                    "type": "DEBIT",
+                    "valueDate": "2025-02-02"
+                  },
+                  {
+                    "amount": "8000.00",
+                    "currentBalance": "44691.00",
+                    "mode": "NACH",
+                    "narration": "NACH RTN/BAJAJ EMI RETURN",
+                    "reference": "859658069",
+                    "transactionTimestamp": "2025-01-29T14:00:00+00:00",
+                    "txnId": "HMYG65444352811411",
+                    "type": "DEBIT",
+                    "valueDate": "2025-01-30"
+                  },
+                  {
+                    "amount": "8000.00",
+                    "currentBalance": "44691.00",
+                    "mode": "NACH",
+                    "narration": "NACH RTN/BAJAJ EMI RETURN",
+                    "reference": "941186414",
+                    "transactionTimestamp": "2025-02-03T14:00:00+00:00",
+                    "txnId": "UZBM65837945316687",
+                    "type": "DEBIT",
+                    "valueDate": "2025-02-04"
+                  },
+                  {
+                    "amount": "8000.00",
+                    "currentBalance": "44691.00",
+                    "mode": "NACH",
+                    "narration": "NACH RTN/BAJAJ EMI RETURN",
+                    "reference": "129631216",
+                    "transactionTimestamp": "2025-02-08T14:00:00+00:00",
+                    "txnId": "OTXM64318464690937",
+                    "type": "DEBIT",
+                    "valueDate": "2025-02-09"
+                  },
+                  {
+                    "amount": "2896.00",
+                    "currentBalance": "41795.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "810745781",
+                    "transactionTimestamp": "2024-10-14T12:00:00+00:00",
+                    "txnId": "WIYT36207632644069",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-15"
+                  },
+                  {
+                    "amount": "1211.00",
+                    "currentBalance": "40584.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "224906000",
+                    "transactionTimestamp": "2024-10-15T23:00:00+00:00",
+                    "txnId": "AQYX80016043342147",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-16"
+                  },
+                  {
+                    "amount": "962.00",
+                    "currentBalance": "39622.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "459181457",
+                    "transactionTimestamp": "2024-10-16T19:00:00+00:00",
+                    "txnId": "RDRJ73829987494030",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-17"
+                  },
+                  {
+                    "amount": "2135.00",
+                    "currentBalance": "37487.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "903852810",
+                    "transactionTimestamp": "2024-10-17T16:00:00+00:00",
+                    "txnId": "HARG81023928380289",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-18"
+                  },
+                  {
+                    "amount": "2728.00",
+                    "currentBalance": "34759.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "190403660",
+                    "transactionTimestamp": "2024-10-18T15:00:00+00:00",
+                    "txnId": "XMPP96271615600146",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-19"
+                  },
+                  {
+                    "amount": "1182.00",
+                    "currentBalance": "33577.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "809229271",
+                    "transactionTimestamp": "2024-10-19T22:00:00+00:00",
+                    "txnId": "IWWQ54785867218748",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-20"
+                  },
+                  {
+                    "amount": "1724.00",
+                    "currentBalance": "31853.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "702843531",
+                    "transactionTimestamp": "2024-10-20T12:00:00+00:00",
+                    "txnId": "RMRF64460414673055",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-21"
+                  },
+                  {
+                    "amount": "2190.00",
+                    "currentBalance": "29663.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "825382479",
+                    "transactionTimestamp": "2024-10-21T11:00:00+00:00",
+                    "txnId": "KBPN41388334726383",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-22"
+                  },
+                  {
+                    "amount": "1802.00",
+                    "currentBalance": "27861.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "139574913",
+                    "transactionTimestamp": "2024-10-22T19:00:00+00:00",
+                    "txnId": "STTY31436410154876",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-23"
+                  },
+                  {
+                    "amount": "2706.00",
+                    "currentBalance": "25155.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "782025909",
+                    "transactionTimestamp": "2024-10-23T20:00:00+00:00",
+                    "txnId": "NHNK84312290008177",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-24"
+                  },
+                  {
+                    "amount": "1472.00",
+                    "currentBalance": "23683.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "765755758",
+                    "transactionTimestamp": "2024-10-24T17:00:00+00:00",
+                    "txnId": "NIJG16184980784390",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-25"
+                  },
+                  {
+                    "amount": "2796.00",
+                    "currentBalance": "20887.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "853084005",
+                    "transactionTimestamp": "2024-10-25T10:00:00+00:00",
+                    "txnId": "ZDHO52350995040908",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-26"
+                  },
+                  {
+                    "amount": "1771.00",
+                    "currentBalance": "19116.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "716368562",
+                    "transactionTimestamp": "2024-10-26T13:00:00+00:00",
+                    "txnId": "XRIK72095879215955",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-27"
+                  },
+                  {
+                    "amount": "1812.00",
+                    "currentBalance": "17304.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "976018911",
+                    "transactionTimestamp": "2024-10-27T10:00:00+00:00",
+                    "txnId": "PAPM72581317817596",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-28"
+                  },
+                  {
+                    "amount": "1654.00",
+                    "currentBalance": "15650.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "420772808",
+                    "transactionTimestamp": "2024-10-28T20:00:00+00:00",
+                    "txnId": "JZQU10358948308129",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-29"
+                  },
+                  {
+                    "amount": "1238.00",
+                    "currentBalance": "14412.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "730338880",
+                    "transactionTimestamp": "2024-10-29T17:00:00+00:00",
+                    "txnId": "JUDV18607593654716",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-30"
+                  },
+                  {
+                    "amount": "1354.00",
+                    "currentBalance": "13058.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "933335241",
+                    "transactionTimestamp": "2024-10-30T16:00:00+00:00",
+                    "txnId": "COER14978440849021",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-31"
+                  },
+                  {
+                    "amount": "2808.00",
+                    "currentBalance": "10250.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "217040924",
+                    "transactionTimestamp": "2024-10-31T10:00:00+00:00",
+                    "txnId": "TNJT12985376669875",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-01"
+                  },
+                  {
+                    "amount": "2705.00",
+                    "currentBalance": "7545.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "110012002",
+                    "transactionTimestamp": "2024-11-01T21:00:00+00:00",
+                    "txnId": "DGVQ53993169279931",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-02"
+                  },
+                  {
+                    "amount": "1271.00",
+                    "currentBalance": "6274.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "238720117",
+                    "transactionTimestamp": "2024-11-02T22:00:00+00:00",
+                    "txnId": "LVDL59738987742667",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-03"
+                  },
+                  {
+                    "amount": "2472.00",
+                    "currentBalance": "3802.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "237012910",
+                    "transactionTimestamp": "2024-11-03T20:00:00+00:00",
+                    "txnId": "JSTF37047290951087",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-04"
+                  },
+                  {
+                    "amount": "873.00",
+                    "currentBalance": "2929.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "526531878",
+                    "transactionTimestamp": "2024-11-04T17:00:00+00:00",
+                    "txnId": "HCFK30425423625489",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-05"
+                  },
+                  {
+                    "amount": "1769.00",
+                    "currentBalance": "1160.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "542079502",
+                    "transactionTimestamp": "2024-11-05T16:00:00+00:00",
+                    "txnId": "GICE59747257052827",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-06"
+                  },
+                  {
+                    "amount": "883.00",
+                    "currentBalance": "277.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "107797501",
+                    "transactionTimestamp": "2024-11-06T14:00:00+00:00",
+                    "txnId": "QFGR55502890398478",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-07"
+                  },
+                  {
+                    "amount": "891.00",
+                    "currentBalance": "-614.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "771936912",
+                    "transactionTimestamp": "2024-11-07T19:00:00+00:00",
+                    "txnId": "GAJQ08189951443887",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-08"
+                  },
+                  {
+                    "amount": "1694.00",
+                    "currentBalance": "-2308.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "316549675",
+                    "transactionTimestamp": "2024-11-08T11:00:00+00:00",
+                    "txnId": "NYNA97267588971033",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-09"
+                  },
+                  {
+                    "amount": "2769.00",
+                    "currentBalance": "-5077.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "543318803",
+                    "transactionTimestamp": "2024-11-09T20:00:00+00:00",
+                    "txnId": "JNGF70631163826560",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-10"
+                  },
+                  {
+                    "amount": "1481.00",
+                    "currentBalance": "-6558.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "417720367",
+                    "transactionTimestamp": "2024-11-10T17:00:00+00:00",
+                    "txnId": "WECB99700972062187",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-11"
+                  },
+                  {
+                    "amount": "1060.00",
+                    "currentBalance": "-7618.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "967498528",
+                    "transactionTimestamp": "2024-11-11T18:00:00+00:00",
+                    "txnId": "WGNR47848884271756",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-12"
+                  },
+                  {
+                    "amount": "822.00",
+                    "currentBalance": "-8440.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "526085172",
+                    "transactionTimestamp": "2024-11-12T21:00:00+00:00",
+                    "txnId": "VOBX30905640811204",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-13"
+                  },
+                  {
+                    "amount": "1554.00",
+                    "currentBalance": "-9994.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "598910161",
+                    "transactionTimestamp": "2024-11-13T15:00:00+00:00",
+                    "txnId": "DDNT61722705467197",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-14"
+                  },
+                  {
+                    "amount": "1276.00",
+                    "currentBalance": "-11270.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "446322254",
+                    "transactionTimestamp": "2024-11-14T17:00:00+00:00",
+                    "txnId": "FAGU27819085779120",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-15"
+                  },
+                  {
+                    "amount": "2298.00",
+                    "currentBalance": "-13568.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "652768379",
+                    "transactionTimestamp": "2024-11-15T10:00:00+00:00",
+                    "txnId": "VPJV77579794703553",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-16"
+                  },
+                  {
+                    "amount": "2329.00",
+                    "currentBalance": "-15897.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "910739460",
+                    "transactionTimestamp": "2024-11-16T14:00:00+00:00",
+                    "txnId": "OSKQ01403485742350",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-17"
+                  },
+                  {
+                    "amount": "1570.00",
+                    "currentBalance": "-17467.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "592874672",
+                    "transactionTimestamp": "2024-11-17T22:00:00+00:00",
+                    "txnId": "KLYL52622969721624",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-18"
+                  },
+                  {
+                    "amount": "523.00",
+                    "currentBalance": "-17990.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "637875949",
+                    "transactionTimestamp": "2024-11-18T13:00:00+00:00",
+                    "txnId": "JQDZ38567185733526",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-19"
+                  },
+                  {
+                    "amount": "2785.00",
+                    "currentBalance": "-20775.00",
+                    "mode": "CARD",
+                    "narration": "CARD SWIPE",
+                    "reference": "621315286",
+                    "transactionTimestamp": "2024-11-19T21:00:00+00:00",
+                    "txnId": "EKNU99680667608587",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-20"
+                  }
+                ]
+              }
+            }
+          },
+          "linkRefNumber": "test-ref-001",
+          "maskedAccNumber": "XXXXXXXX1234",
+          "FIstatus": "READY"
+        }
+      ]
+    }
+  ]
+}

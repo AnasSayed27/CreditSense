@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreditSense | Report {{ consent_id[-8:] }}</title>
+    <style>
+        :root {
+            --bg-color: #0f0f1a;
+            --card-bg: #1e1e2e;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            
+            /* Status Colors */
+            --success: #22c55e;
+            --warning: #eab308;
+            --danger:  #ef4444;
+            --info:    #3b82f6;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--accent);
+        }
+
+        .meta {
+            text-align: right;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .meta-id {
+            font-family: monospace;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--text-main);
+        }
+
+        /* Score Hero */
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .score-number {
+            font-size: 120px;
+            font-weight: 900;
+            line-height: 1;
+            margin: 0;
+            color: var(--score-color);
+            text-shadow: 0 0 40px var(--score-color-40);
+        }
+
+        .risk-band {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            background-color: var(--score-color-22);
+            color: var(--score-color);
+            border: 1px solid var(--score-color-40);
+        }
+
+        /* Section Titles */
+        h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 40px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Rationale Cards */
+        .rationale-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .rationale-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--score-color);
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Chart */
+        .chart-container {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            /* Plotly handles internal sizing, but we constrain the wrap */
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metric {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .subtext {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.success { background: var(--success); color: #fff; }
+        .badge.warning { background: var(--warning); color: #000; }
+        .badge.danger { background: var(--danger); color: #fff; }
+        .badge.info { background: var(--info); color: #fff; }
+
+        /* Progress Bar (EMI) */
+        .progress-wrap {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--emi-color);
+            border-radius: 4px;
+        }
+
+        /* Button */
+        .actions {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--card-bg);
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .btn:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #4f46e5;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1));
+        }
+        
+        .btn-secondary {
+            width: auto;
+            align-self: center;
+            cursor: pointer;
+            box-sizing: border-box;
+            padding: 10px 24px;
+            font-size: 14px;
+        }
+
+        /* Logic-driven classes */
+        .risk-border { border: 1px solid var(--danger) !important; }
+        .text-danger { color: var(--danger) !important; }
+
+        /* Footer */
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+        }
+
+        /* Print overrides */
+        @media print {
+            body { 
+                background: white; 
+                color: black; 
+                /* Force background colors on print */
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .card, .rationale-card, .chart-container { 
+                background: #f8fafc !important; 
+                border: 1px solid #e2e8f0;
+                box-shadow: none;
+                color: black !important;
+            }
+            .card h3, .subtext { color: #64748b !important; }
+            .btn { display: none; }
+            .meta-id { background: transparent; color: black; }
+            
+            /* Page breaks */
+            .chart-container { page-break-inside: avoid; }
+            .grid { page-break-inside: avoid; display: block; }
+            .card { margin-bottom: 20px; }
+        }
+
+        @media screen and (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .score-number { font-size: 80px; }
+        }
+    </style>
+</head>
+<body style="--score-color: {{ score_color }}; --score-color-40: {{ score_color }}40; --score-color-22: {{ score_color }}22; --emi-color: {{ emi_color }}; --emi-ratio-pct: {{ [emi_ratio_pct, 100]|min }}%;">
+    <div class="container">
+        <!-- 1. Header -->
+        <header>
+            <div class="logo">
+                <span class="logo-icon">▲</span> CreditSense
+            </div>
+            <div class="meta">
+                <div>ID: <span class="meta-id">{{ consent_id }}</span></div>
+                <div>Scored at: {{ format_date(scored_at) }}</div>
+            </div>
+        </header>
+
+        <!-- 2. Score Hero -->
+        <main class="hero">
+            <h1 class="score-number">{{ credit_score }}</h1>
+            <div class="risk-band">{{ risk_band }}</div>
+        </main>
+
+        <!-- 3. Rationale -->
+        <section>
+            <h2>💡 Why this score?</h2>
+            <div class="rationale-list">
+                {% for reason in rationale %}
+                <div class="rationale-card">
+                    <strong>{{ loop.index }}.</strong> {{ reason }}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- 4. SHAP Chart -->
+        <section>
+            <h2>📊 Feature Contribution (SHAP)</h2>
+            <div class="chart-container">
+                {{ shap_chart_html | safe }}
+            </div>
+        </section>
+
+        <!-- 5. Financial Intelligence Grid -->
+        <section>
+            <h2>💎 Financial Intelligence</h2>
+            <div class="grid">
+                
+                <!-- Data Freshness -->
+                <div class="card">
+                    <h3>📅 Data Freshness <span class="badge {{ confidence_cls }}" style="margin-left:auto;">{{ enrichment.data_freshness.overall_confidence }} CONFIDENCE</span></h3>
+                    <div class="metric">{{ enrichment.data_freshness.transaction_history_months }} <span style="font-size:16px;font-weight:normal;">months</span></div>
+                    <div class="subtext">History: <strong>{{ enrichment.data_freshness.earliest_transaction }}</strong> to <strong>{{ enrichment.data_freshness.latest_transaction }}</strong></div>
+                    <div class="subtext">Accounts Linked: <strong>{{ enrichment.data_freshness.accounts_linked }}</strong></div>
+                </div>
+
+                <!-- Income Signal -->
+                <div class="card">
+                    <h3>💰 Income Signal
+                        <span class="badge {% if enrichment.income_summary.formal_credits_detected %}success{% else %}warning{% endif %}" style="margin-left:auto;">
+                            {% if enrichment.income_summary.formal_credits_detected %}DETECTED{% else %}NOT DETECTED{% endif %}
+                        </span>
+                    </h3>
+                    <div class="subtext">Est. Monthly:</div>
+                    <div class="metric" style="font-size:24px;">{{ enrichment.income_summary.estimated_monthly_range }}</div>
+                    <div class="subtext" style="margin-top:10px;">Last seen: <strong>
+                        {% if enrichment.income_summary.days_since_last_income is none or enrichment.income_summary.days_since_last_income < 0 %}
+                            Unknown
+                        {% elif enrichment.income_summary.days_since_last_income == 0 %}
+                            Today
+                        {% else %}
+                            {{ enrichment.income_summary.days_since_last_income }} days ago
+                        {% endif %}
+                    </strong></div>
+                </div>
+
+                <!-- EMI Burden -->
+                <div class="card">
+                    <h3>💳 EMI Burden</h3>
+                    <div class="subtext">Avg Monthly EMI:</div>
+                    <div class="metric">₹{{ "{:,.0f}".format(enrichment.emi_summary.estimated_monthly_emi) }}</div>
+                    
+                    <div class="progress-wrap">
+                        <div class="progress-fill" style="width: var(--emi-ratio-pct);"></div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:12px;">
+                        <span>{{ emi_ratio_pct | round(1) }}% of Income</span>
+                        <span style="color: var(--emi-color); font-weight:600;">{{ enrichment.emi_summary.label }}</span>
+                    </div>
+                </div>
+
+                <!-- Bounce Timeline -->
+                <div class="card {% if bounce_risk %}risk-border{% endif %}">
+                    <h3>🚨 Bounce & Return Risk
+                        {% if bounce_risk %}<span class="badge danger" style="margin-left:auto;">RISK FLAGGED</span>{% endif %}
+                    </h3>
+                    <div style="display:flex; gap: 30px; margin-top:20px;">
+                        <div>
+                            <div class="subtext">Total</div>
+                            <div class="metric {% if bounce_risk %}text-danger{% endif %}">{{ enrichment.bounce_timeline.total_bounces }}</div>
+                        </div>
+                        <div>
+                            <div class="subtext">Recent (90d)</div>
+                            <div class="metric {% if enrichment.bounce_timeline.recent_bounces > 0 %}text-danger{% endif %}">{{ enrichment.bounce_timeline.recent_bounces }}</div>
+                        </div>
+                        <div>
+                            <div class="subtext">Older</div>
+                            <div class="metric">{{ enrichment.bounce_timeline.older_bounces }}</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 6. Audit Action -->
+        <div class="actions" style="display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin-left: auto; margin-right: auto;">
+            <a href="/score/{{ consent_id }}/report" target="_blank" class="btn btn-primary">
+                📥 Download PDF Report
+            </a>
+            <button onclick="window.print()" class="btn btn-secondary">
+                🖨️ Print Report
+            </button>
+        </div>
+
+        <!-- 7. Footer -->
+        <footer>
+            Generated by <strong>CreditSense</strong> | Powered by Setu AA + XGBoost
+        </footer>
+    </div>
+</body>
+</html>

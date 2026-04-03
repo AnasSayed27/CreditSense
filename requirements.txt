@@ -1,0 +1,32 @@
+# CreditSense — Dependencies
+# Core API framework
+fastapi>=0.115.0
+uvicorn>=0.34.0
+
+# HTTP client with explicit timeout support
+httpx>=0.28.0
+
+# Data validation & settings
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+
+# ML pipeline (installed now, used in Phase 3+)
+xgboost>=2.1.0
+shap>=0.46.0
+numpy>=1.26.0
+pandas>=2.2.0
+openpyxl>=3.1.0
+scikit-learn>=1.4.0
+
+# PDF Reports
+reportlab>=4.1.0
+
+# Interactive charts for HTML reports
+plotly>=5.20.0
+
+# Templating (FastAPI dependency, explicit for report rendering)
+jinja2>=3.1.0
+
+# Logging
+structlog>=24.4.0

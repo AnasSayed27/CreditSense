@@ -1,0 +1,28 @@
+# Environment
+.env
+
+# Data & Models (Core models must be committed, source data ignored)
+data/
+mock_setu_data.json
+
+# Reports
+reports/
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

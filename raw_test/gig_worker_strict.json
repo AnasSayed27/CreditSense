@@ -1,0 +1,579 @@
+{
+  "status": "READY",
+  "data": [
+    {
+      "fipID": "setu-fip-2",
+      "accounts": [
+        {
+          "data": {
+            "account": {
+              "linkedAccRef": "test-ref-001",
+              "maskedAccNumber": "XXXXXXXX1234",
+              "type": "deposit",
+              "version": "2.0.0",
+              "transactions": {
+                "startDate": "2024-10-01",
+                "endDate": "2025-03-27",
+                "transaction": [
+                  {
+                    "amount": "13155.00",
+                    "currentBalance": "18155.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "682692890",
+                    "transactionTimestamp": "2024-10-01T16:00:00+00:00",
+                    "txnId": "XWWG30591498258732",
+                    "type": "CREDIT",
+                    "valueDate": "2024-10-02"
+                  },
+                  {
+                    "amount": "10927.00",
+                    "currentBalance": "29082.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "348080640",
+                    "transactionTimestamp": "2024-10-06T21:00:00+00:00",
+                    "txnId": "YLGD26332382623914",
+                    "type": "CREDIT",
+                    "valueDate": "2024-10-07"
+                  },
+                  {
+                    "amount": "12209.00",
+                    "currentBalance": "41291.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "933824493",
+                    "transactionTimestamp": "2024-10-11T11:00:00+00:00",
+                    "txnId": "LCTF09556561225430",
+                    "type": "CREDIT",
+                    "valueDate": "2024-10-12"
+                  },
+                  {
+                    "amount": "9151.00",
+                    "currentBalance": "50442.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "156562503",
+                    "transactionTimestamp": "2024-10-31T22:00:00+00:00",
+                    "txnId": "RNOD75821293536131",
+                    "type": "CREDIT",
+                    "valueDate": "2024-11-01"
+                  },
+                  {
+                    "amount": "9183.00",
+                    "currentBalance": "59625.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "453670252",
+                    "transactionTimestamp": "2024-11-05T14:00:00+00:00",
+                    "txnId": "TUEO67823727732668",
+                    "type": "CREDIT",
+                    "valueDate": "2024-11-06"
+                  },
+                  {
+                    "amount": "12357.00",
+                    "currentBalance": "71982.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "474224109",
+                    "transactionTimestamp": "2024-11-10T10:00:00+00:00",
+                    "txnId": "VXCZ35086432492893",
+                    "type": "CREDIT",
+                    "valueDate": "2024-11-11"
+                  },
+                  {
+                    "amount": "13702.00",
+                    "currentBalance": "85684.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "762925484",
+                    "transactionTimestamp": "2024-11-30T10:00:00+00:00",
+                    "txnId": "NXXJ04214675970654",
+                    "type": "CREDIT",
+                    "valueDate": "2024-12-01"
+                  },
+                  {
+                    "amount": "14030.00",
+                    "currentBalance": "99714.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "628885126",
+                    "transactionTimestamp": "2024-12-05T17:00:00+00:00",
+                    "txnId": "GFHA54001378064861",
+                    "type": "CREDIT",
+                    "valueDate": "2024-12-06"
+                  },
+                  {
+                    "amount": "10581.00",
+                    "currentBalance": "110295.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "121950526",
+                    "transactionTimestamp": "2024-12-10T11:00:00+00:00",
+                    "txnId": "VFZV37158931116127",
+                    "type": "CREDIT",
+                    "valueDate": "2024-12-11"
+                  },
+                  {
+                    "amount": "13938.00",
+                    "currentBalance": "124233.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "968631077",
+                    "transactionTimestamp": "2024-12-30T19:00:00+00:00",
+                    "txnId": "EJNB15259683052211",
+                    "type": "CREDIT",
+                    "valueDate": "2024-12-31"
+                  },
+                  {
+                    "amount": "12880.00",
+                    "currentBalance": "137113.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "942010464",
+                    "transactionTimestamp": "2025-01-04T18:00:00+00:00",
+                    "txnId": "LALZ44390719727421",
+                    "type": "CREDIT",
+                    "valueDate": "2025-01-05"
+                  },
+                  {
+                    "amount": "9424.00",
+                    "currentBalance": "146537.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "569731362",
+                    "transactionTimestamp": "2025-01-09T16:00:00+00:00",
+                    "txnId": "NQTX44109996485910",
+                    "type": "CREDIT",
+                    "valueDate": "2025-01-10"
+                  },
+                  {
+                    "amount": "10134.00",
+                    "currentBalance": "156671.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "719831515",
+                    "transactionTimestamp": "2025-01-29T15:00:00+00:00",
+                    "txnId": "TZHH41730859884295",
+                    "type": "CREDIT",
+                    "valueDate": "2025-01-30"
+                  },
+                  {
+                    "amount": "9167.00",
+                    "currentBalance": "165838.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "750345676",
+                    "transactionTimestamp": "2025-02-03T21:00:00+00:00",
+                    "txnId": "XCLG58202969443260",
+                    "type": "CREDIT",
+                    "valueDate": "2025-02-04"
+                  },
+                  {
+                    "amount": "14441.00",
+                    "currentBalance": "180279.00",
+                    "mode": "UPI",
+                    "narration": "UPI/CR/456456456/FREELANCE/AXIS/44444444",
+                    "reference": "614175729",
+                    "transactionTimestamp": "2025-02-08T16:00:00+00:00",
+                    "txnId": "ZWUG20460383890177",
+                    "type": "CREDIT",
+                    "valueDate": "2025-02-09"
+                  },
+                  {
+                    "amount": "3239.00",
+                    "currentBalance": "177040.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "339948044",
+                    "transactionTimestamp": "2024-10-16T22:00:00+00:00",
+                    "txnId": "FESJ28837920531312",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-17"
+                  },
+                  {
+                    "amount": "3187.00",
+                    "currentBalance": "173853.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "518511414",
+                    "transactionTimestamp": "2024-10-17T19:00:00+00:00",
+                    "txnId": "JBFZ36307329444703",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-18"
+                  },
+                  {
+                    "amount": "2306.00",
+                    "currentBalance": "171547.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "854238913",
+                    "transactionTimestamp": "2024-10-18T12:00:00+00:00",
+                    "txnId": "PHYM01882397236136",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-19"
+                  },
+                  {
+                    "amount": "898.00",
+                    "currentBalance": "170649.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "285509543",
+                    "transactionTimestamp": "2024-10-19T22:00:00+00:00",
+                    "txnId": "NPFC22690251548821",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-20"
+                  },
+                  {
+                    "amount": "705.00",
+                    "currentBalance": "169944.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "741991046",
+                    "transactionTimestamp": "2024-10-20T18:00:00+00:00",
+                    "txnId": "XZCC74037641975699",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-21"
+                  },
+                  {
+                    "amount": "1732.00",
+                    "currentBalance": "168212.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "398827047",
+                    "transactionTimestamp": "2024-10-21T23:00:00+00:00",
+                    "txnId": "EPIR45495103466159",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-22"
+                  },
+                  {
+                    "amount": "2939.00",
+                    "currentBalance": "165273.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "543953560",
+                    "transactionTimestamp": "2024-10-22T18:00:00+00:00",
+                    "txnId": "TTQM99408050442122",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-23"
+                  },
+                  {
+                    "amount": "2946.00",
+                    "currentBalance": "162327.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "974644292",
+                    "transactionTimestamp": "2024-10-23T13:00:00+00:00",
+                    "txnId": "WNHM20430847998009",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-24"
+                  },
+                  {
+                    "amount": "2702.00",
+                    "currentBalance": "159625.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "906915795",
+                    "transactionTimestamp": "2024-10-24T18:00:00+00:00",
+                    "txnId": "UMFE74794436605807",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-25"
+                  },
+                  {
+                    "amount": "3390.00",
+                    "currentBalance": "156235.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "850983809",
+                    "transactionTimestamp": "2024-10-25T17:00:00+00:00",
+                    "txnId": "FNUA26269968247888",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-26"
+                  },
+                  {
+                    "amount": "3034.00",
+                    "currentBalance": "153201.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "928281540",
+                    "transactionTimestamp": "2024-10-26T15:00:00+00:00",
+                    "txnId": "ZETM30783087916480",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-27"
+                  },
+                  {
+                    "amount": "1447.00",
+                    "currentBalance": "151754.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "171960090",
+                    "transactionTimestamp": "2024-10-27T16:00:00+00:00",
+                    "txnId": "PCOV93484132614657",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-28"
+                  },
+                  {
+                    "amount": "2268.00",
+                    "currentBalance": "149486.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "433786928",
+                    "transactionTimestamp": "2024-10-28T14:00:00+00:00",
+                    "txnId": "JRDM67832795656698",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-29"
+                  },
+                  {
+                    "amount": "2205.00",
+                    "currentBalance": "147281.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "796972726",
+                    "transactionTimestamp": "2024-10-29T19:00:00+00:00",
+                    "txnId": "BRTB46921405713278",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-30"
+                  },
+                  {
+                    "amount": "1292.00",
+                    "currentBalance": "145989.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "440018896",
+                    "transactionTimestamp": "2024-10-30T19:00:00+00:00",
+                    "txnId": "TLHM55128477947744",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-31"
+                  },
+                  {
+                    "amount": "3800.00",
+                    "currentBalance": "142189.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "104792299",
+                    "transactionTimestamp": "2024-10-31T19:00:00+00:00",
+                    "txnId": "BIJG16720367187721",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-01"
+                  },
+                  {
+                    "amount": "3617.00",
+                    "currentBalance": "138572.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "913011764",
+                    "transactionTimestamp": "2024-11-01T23:00:00+00:00",
+                    "txnId": "LLES90407828787323",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-02"
+                  },
+                  {
+                    "amount": "2172.00",
+                    "currentBalance": "136400.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "900873738",
+                    "transactionTimestamp": "2024-11-02T10:00:00+00:00",
+                    "txnId": "BNHJ68235988635833",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-03"
+                  },
+                  {
+                    "amount": "1865.00",
+                    "currentBalance": "134535.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "995424812",
+                    "transactionTimestamp": "2024-11-03T22:00:00+00:00",
+                    "txnId": "MUCX00445678925972",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-04"
+                  },
+                  {
+                    "amount": "572.00",
+                    "currentBalance": "133963.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "543099680",
+                    "transactionTimestamp": "2024-11-04T17:00:00+00:00",
+                    "txnId": "VIHK36018502816691",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-05"
+                  },
+                  {
+                    "amount": "1234.00",
+                    "currentBalance": "132729.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "485548864",
+                    "transactionTimestamp": "2024-11-05T15:00:00+00:00",
+                    "txnId": "SDBP41227492220767",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-06"
+                  },
+                  {
+                    "amount": "3794.00",
+                    "currentBalance": "128935.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "888541151",
+                    "transactionTimestamp": "2024-11-06T13:00:00+00:00",
+                    "txnId": "PGSV04569300773162",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-07"
+                  },
+                  {
+                    "amount": "3720.00",
+                    "currentBalance": "125215.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "910062605",
+                    "transactionTimestamp": "2024-11-07T15:00:00+00:00",
+                    "txnId": "VCFD39201697094441",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-08"
+                  },
+                  {
+                    "amount": "1206.00",
+                    "currentBalance": "124009.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "362289874",
+                    "transactionTimestamp": "2024-11-08T16:00:00+00:00",
+                    "txnId": "QYZW98049157002421",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-09"
+                  },
+                  {
+                    "amount": "2240.00",
+                    "currentBalance": "121769.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "301488647",
+                    "transactionTimestamp": "2024-11-09T15:00:00+00:00",
+                    "txnId": "AWAT46682016074060",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-10"
+                  },
+                  {
+                    "amount": "1822.00",
+                    "currentBalance": "119947.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "766647133",
+                    "transactionTimestamp": "2024-11-10T22:00:00+00:00",
+                    "txnId": "VCLG16477371204661",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-11"
+                  },
+                  {
+                    "amount": "2532.00",
+                    "currentBalance": "117415.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "980301654",
+                    "transactionTimestamp": "2024-11-11T17:00:00+00:00",
+                    "txnId": "GECB05653305006057",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-12"
+                  },
+                  {
+                    "amount": "1936.00",
+                    "currentBalance": "115479.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "610865410",
+                    "transactionTimestamp": "2024-11-12T18:00:00+00:00",
+                    "txnId": "EZDT56102547134089",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-13"
+                  },
+                  {
+                    "amount": "3541.00",
+                    "currentBalance": "111938.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "495479507",
+                    "transactionTimestamp": "2024-11-13T21:00:00+00:00",
+                    "txnId": "QSOT88449538326950",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-14"
+                  },
+                  {
+                    "amount": "2764.00",
+                    "currentBalance": "109174.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "543809530",
+                    "transactionTimestamp": "2024-11-14T15:00:00+00:00",
+                    "txnId": "LQPW86492826999008",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-15"
+                  },
+                  {
+                    "amount": "869.00",
+                    "currentBalance": "108305.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "553925856",
+                    "transactionTimestamp": "2024-11-15T16:00:00+00:00",
+                    "txnId": "BZQY67740673414422",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-16"
+                  },
+                  {
+                    "amount": "1966.00",
+                    "currentBalance": "106339.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "232093018",
+                    "transactionTimestamp": "2024-11-16T14:00:00+00:00",
+                    "txnId": "ARCC15992861079913",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-17"
+                  },
+                  {
+                    "amount": "1169.00",
+                    "currentBalance": "105170.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "119189773",
+                    "transactionTimestamp": "2024-11-17T22:00:00+00:00",
+                    "txnId": "GFOW98930472484008",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-18"
+                  },
+                  {
+                    "amount": "1242.00",
+                    "currentBalance": "103928.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "159723045",
+                    "transactionTimestamp": "2024-11-18T16:00:00+00:00",
+                    "txnId": "MMAI09802675164456",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-19"
+                  },
+                  {
+                    "amount": "2165.00",
+                    "currentBalance": "101763.00",
+                    "mode": "ATM",
+                    "narration": "ATM/WDL/SELF/HDFC",
+                    "reference": "335310807",
+                    "transactionTimestamp": "2024-11-19T22:00:00+00:00",
+                    "txnId": "ANWW38552042933998",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-20"
+                  }
+                ]
+              }
+            }
+          },
+          "linkRefNumber": "test-ref-001",
+          "maskedAccNumber": "XXXXXXXX1234",
+          "FIstatus": "READY"
+        }
+      ]
+    }
+  ]
+}

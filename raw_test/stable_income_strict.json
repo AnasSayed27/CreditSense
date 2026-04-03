@@ -1,0 +1,579 @@
+{
+  "status": "READY",
+  "data": [
+    {
+      "fipID": "setu-fip-2",
+      "accounts": [
+        {
+          "data": {
+            "account": {
+              "linkedAccRef": "test-ref-001",
+              "maskedAccNumber": "XXXXXXXX1234",
+              "type": "deposit",
+              "version": "2.0.0",
+              "transactions": {
+                "startDate": "2024-10-01",
+                "endDate": "2025-03-27",
+                "transaction": [
+                  {
+                    "amount": "40000.00",
+                    "currentBalance": "50000.00",
+                    "mode": "NEFT",
+                    "narration": "NEFT/CR/123456789/ACME CORP/HDFC/11111111",
+                    "reference": "533229385",
+                    "transactionTimestamp": "2024-10-01T09:00:00+00:00",
+                    "txnId": "VOVQ98688910875559",
+                    "type": "CREDIT",
+                    "valueDate": "2024-10-02"
+                  },
+                  {
+                    "amount": "12000.00",
+                    "currentBalance": "38000.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/987654321/RENT/ICICI/22222222",
+                    "reference": "815691013",
+                    "transactionTimestamp": "2024-10-03T20:00:00+00:00",
+                    "txnId": "BNFM25143043930370",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-04"
+                  },
+                  {
+                    "amount": "40000.00",
+                    "currentBalance": "78000.00",
+                    "mode": "NEFT",
+                    "narration": "NEFT/CR/123456789/ACME CORP/HDFC/11111111",
+                    "reference": "338433084",
+                    "transactionTimestamp": "2024-10-31T09:00:00+00:00",
+                    "txnId": "PNZH19645576359423",
+                    "type": "CREDIT",
+                    "valueDate": "2024-11-01"
+                  },
+                  {
+                    "amount": "12000.00",
+                    "currentBalance": "66000.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/987654321/RENT/ICICI/22222222",
+                    "reference": "739352420",
+                    "transactionTimestamp": "2024-11-02T20:00:00+00:00",
+                    "txnId": "FOOR00206949566385",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-03"
+                  },
+                  {
+                    "amount": "40000.00",
+                    "currentBalance": "106000.00",
+                    "mode": "NEFT",
+                    "narration": "NEFT/CR/123456789/ACME CORP/HDFC/11111111",
+                    "reference": "749961536",
+                    "transactionTimestamp": "2024-11-30T09:00:00+00:00",
+                    "txnId": "MFOS34276043564510",
+                    "type": "CREDIT",
+                    "valueDate": "2024-12-01"
+                  },
+                  {
+                    "amount": "12000.00",
+                    "currentBalance": "94000.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/987654321/RENT/ICICI/22222222",
+                    "reference": "521695887",
+                    "transactionTimestamp": "2024-12-02T20:00:00+00:00",
+                    "txnId": "ZJRL78476323788187",
+                    "type": "DEBIT",
+                    "valueDate": "2024-12-03"
+                  },
+                  {
+                    "amount": "40000.00",
+                    "currentBalance": "134000.00",
+                    "mode": "NEFT",
+                    "narration": "NEFT/CR/123456789/ACME CORP/HDFC/11111111",
+                    "reference": "133172852",
+                    "transactionTimestamp": "2024-12-30T09:00:00+00:00",
+                    "txnId": "VVEM86216554774775",
+                    "type": "CREDIT",
+                    "valueDate": "2024-12-31"
+                  },
+                  {
+                    "amount": "12000.00",
+                    "currentBalance": "122000.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/987654321/RENT/ICICI/22222222",
+                    "reference": "594626261",
+                    "transactionTimestamp": "2025-01-01T20:00:00+00:00",
+                    "txnId": "BILO22531075883161",
+                    "type": "DEBIT",
+                    "valueDate": "2025-01-02"
+                  },
+                  {
+                    "amount": "40000.00",
+                    "currentBalance": "162000.00",
+                    "mode": "NEFT",
+                    "narration": "NEFT/CR/123456789/ACME CORP/HDFC/11111111",
+                    "reference": "667317223",
+                    "transactionTimestamp": "2025-01-29T09:00:00+00:00",
+                    "txnId": "SZXC39337207337126",
+                    "type": "CREDIT",
+                    "valueDate": "2025-01-30"
+                  },
+                  {
+                    "amount": "12000.00",
+                    "currentBalance": "150000.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/987654321/RENT/ICICI/22222222",
+                    "reference": "676427121",
+                    "transactionTimestamp": "2025-01-31T20:00:00+00:00",
+                    "txnId": "JTZX79940933151817",
+                    "type": "DEBIT",
+                    "valueDate": "2025-02-01"
+                  },
+                  {
+                    "amount": "40000.00",
+                    "currentBalance": "190000.00",
+                    "mode": "NEFT",
+                    "narration": "NEFT/CR/123456789/ACME CORP/HDFC/11111111",
+                    "reference": "505460576",
+                    "transactionTimestamp": "2025-02-28T09:00:00+00:00",
+                    "txnId": "TXOZ33849284932187",
+                    "type": "CREDIT",
+                    "valueDate": "2025-03-01"
+                  },
+                  {
+                    "amount": "12000.00",
+                    "currentBalance": "178000.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/987654321/RENT/ICICI/22222222",
+                    "reference": "609611225",
+                    "transactionTimestamp": "2025-03-02T20:00:00+00:00",
+                    "txnId": "LOBY07585282770987",
+                    "type": "DEBIT",
+                    "valueDate": "2025-03-03"
+                  },
+                  {
+                    "amount": "1758.00",
+                    "currentBalance": "176242.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "165925768",
+                    "transactionTimestamp": "2024-10-13T20:00:00+00:00",
+                    "txnId": "TBCE17274275887530",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-14"
+                  },
+                  {
+                    "amount": "698.00",
+                    "currentBalance": "175544.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "881392264",
+                    "transactionTimestamp": "2024-10-14T11:00:00+00:00",
+                    "txnId": "QKAH42685489082202",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-15"
+                  },
+                  {
+                    "amount": "614.00",
+                    "currentBalance": "174930.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "360735454",
+                    "transactionTimestamp": "2024-10-15T23:00:00+00:00",
+                    "txnId": "AYVF60584135300420",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-16"
+                  },
+                  {
+                    "amount": "2603.00",
+                    "currentBalance": "172327.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "764720982",
+                    "transactionTimestamp": "2024-10-16T11:00:00+00:00",
+                    "txnId": "WEAE93539268773802",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-17"
+                  },
+                  {
+                    "amount": "1961.00",
+                    "currentBalance": "170366.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "379516799",
+                    "transactionTimestamp": "2024-10-17T14:00:00+00:00",
+                    "txnId": "QJLS93353727219547",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-18"
+                  },
+                  {
+                    "amount": "695.00",
+                    "currentBalance": "169671.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "118965212",
+                    "transactionTimestamp": "2024-10-18T08:00:00+00:00",
+                    "txnId": "TZMT10125575547674",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-19"
+                  },
+                  {
+                    "amount": "2407.00",
+                    "currentBalance": "167264.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "875581457",
+                    "transactionTimestamp": "2024-10-19T10:00:00+00:00",
+                    "txnId": "FDTH72671388307536",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-20"
+                  },
+                  {
+                    "amount": "740.00",
+                    "currentBalance": "166524.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "278076990",
+                    "transactionTimestamp": "2024-10-20T20:00:00+00:00",
+                    "txnId": "WHNP26954647993192",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-21"
+                  },
+                  {
+                    "amount": "585.00",
+                    "currentBalance": "165939.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "243220663",
+                    "transactionTimestamp": "2024-10-21T10:00:00+00:00",
+                    "txnId": "RIKA45553040441207",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-22"
+                  },
+                  {
+                    "amount": "1763.00",
+                    "currentBalance": "164176.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "424739028",
+                    "transactionTimestamp": "2024-10-22T23:00:00+00:00",
+                    "txnId": "NFWP90232563871625",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-23"
+                  },
+                  {
+                    "amount": "1278.00",
+                    "currentBalance": "162898.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "704142670",
+                    "transactionTimestamp": "2024-10-23T12:00:00+00:00",
+                    "txnId": "COAG88006596008580",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-24"
+                  },
+                  {
+                    "amount": "1112.00",
+                    "currentBalance": "161786.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "133988575",
+                    "transactionTimestamp": "2024-10-24T11:00:00+00:00",
+                    "txnId": "NMYA89249886421192",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-25"
+                  },
+                  {
+                    "amount": "553.00",
+                    "currentBalance": "161233.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "195633785",
+                    "transactionTimestamp": "2024-10-25T16:00:00+00:00",
+                    "txnId": "ZZFR36576614098307",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-26"
+                  },
+                  {
+                    "amount": "1115.00",
+                    "currentBalance": "160118.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "285510068",
+                    "transactionTimestamp": "2024-10-26T08:00:00+00:00",
+                    "txnId": "QGJF44518904228377",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-27"
+                  },
+                  {
+                    "amount": "1858.00",
+                    "currentBalance": "158260.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "546527135",
+                    "transactionTimestamp": "2024-10-27T22:00:00+00:00",
+                    "txnId": "IZIV60488708695332",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-28"
+                  },
+                  {
+                    "amount": "1051.00",
+                    "currentBalance": "157209.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "691995067",
+                    "transactionTimestamp": "2024-10-28T19:00:00+00:00",
+                    "txnId": "IJAS63101622971036",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-29"
+                  },
+                  {
+                    "amount": "2952.00",
+                    "currentBalance": "154257.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "156997689",
+                    "transactionTimestamp": "2024-10-29T08:00:00+00:00",
+                    "txnId": "YMRX20909936952609",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-30"
+                  },
+                  {
+                    "amount": "903.00",
+                    "currentBalance": "153354.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "400008261",
+                    "transactionTimestamp": "2024-10-30T16:00:00+00:00",
+                    "txnId": "OEQC67354696756323",
+                    "type": "DEBIT",
+                    "valueDate": "2024-10-31"
+                  },
+                  {
+                    "amount": "2282.00",
+                    "currentBalance": "151072.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "803034815",
+                    "transactionTimestamp": "2024-10-31T17:00:00+00:00",
+                    "txnId": "BKXR23144836675503",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-01"
+                  },
+                  {
+                    "amount": "1808.00",
+                    "currentBalance": "149264.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "180709219",
+                    "transactionTimestamp": "2024-11-01T22:00:00+00:00",
+                    "txnId": "DJZO89092786234516",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-02"
+                  },
+                  {
+                    "amount": "1278.00",
+                    "currentBalance": "147986.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "743826208",
+                    "transactionTimestamp": "2024-11-02T19:00:00+00:00",
+                    "txnId": "CJVI52519671121799",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-03"
+                  },
+                  {
+                    "amount": "1586.00",
+                    "currentBalance": "146400.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "840811182",
+                    "transactionTimestamp": "2024-11-03T20:00:00+00:00",
+                    "txnId": "JENP19766970409091",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-04"
+                  },
+                  {
+                    "amount": "1237.00",
+                    "currentBalance": "145163.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "557951367",
+                    "transactionTimestamp": "2024-11-04T09:00:00+00:00",
+                    "txnId": "USRB96265479846557",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-05"
+                  },
+                  {
+                    "amount": "1657.00",
+                    "currentBalance": "143506.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "906816265",
+                    "transactionTimestamp": "2024-11-05T12:00:00+00:00",
+                    "txnId": "FWBR78868261812366",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-06"
+                  },
+                  {
+                    "amount": "2757.00",
+                    "currentBalance": "140749.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "983820548",
+                    "transactionTimestamp": "2024-11-06T20:00:00+00:00",
+                    "txnId": "UACQ88099990181317",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-07"
+                  },
+                  {
+                    "amount": "2863.00",
+                    "currentBalance": "137886.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "993602344",
+                    "transactionTimestamp": "2024-11-07T13:00:00+00:00",
+                    "txnId": "KNQQ54276856639230",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-08"
+                  },
+                  {
+                    "amount": "585.00",
+                    "currentBalance": "137301.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "826316596",
+                    "transactionTimestamp": "2024-11-08T09:00:00+00:00",
+                    "txnId": "DFOD39390225926734",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-09"
+                  },
+                  {
+                    "amount": "1106.00",
+                    "currentBalance": "136195.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "265900506",
+                    "transactionTimestamp": "2024-11-09T20:00:00+00:00",
+                    "txnId": "FFIN88241515503961",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-10"
+                  },
+                  {
+                    "amount": "2678.00",
+                    "currentBalance": "133517.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "670599292",
+                    "transactionTimestamp": "2024-11-10T19:00:00+00:00",
+                    "txnId": "KQQY05489544659482",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-11"
+                  },
+                  {
+                    "amount": "1719.00",
+                    "currentBalance": "131798.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "686219493",
+                    "transactionTimestamp": "2024-11-11T12:00:00+00:00",
+                    "txnId": "TZDI33449027354137",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-12"
+                  },
+                  {
+                    "amount": "2291.00",
+                    "currentBalance": "129507.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "201968653",
+                    "transactionTimestamp": "2024-11-12T15:00:00+00:00",
+                    "txnId": "CBRF76892094090955",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-13"
+                  },
+                  {
+                    "amount": "1342.00",
+                    "currentBalance": "128165.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "559434903",
+                    "transactionTimestamp": "2024-11-13T20:00:00+00:00",
+                    "txnId": "PVOW32169821712146",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-14"
+                  },
+                  {
+                    "amount": "2631.00",
+                    "currentBalance": "125534.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "469847902",
+                    "transactionTimestamp": "2024-11-14T22:00:00+00:00",
+                    "txnId": "ZBMQ32638530741707",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-15"
+                  },
+                  {
+                    "amount": "1101.00",
+                    "currentBalance": "124433.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "180551560",
+                    "transactionTimestamp": "2024-11-15T16:00:00+00:00",
+                    "txnId": "ULNW84627160447966",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-16"
+                  },
+                  {
+                    "amount": "692.00",
+                    "currentBalance": "123741.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "925990961",
+                    "transactionTimestamp": "2024-11-16T09:00:00+00:00",
+                    "txnId": "BOOE46056114731206",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-17"
+                  },
+                  {
+                    "amount": "791.00",
+                    "currentBalance": "122950.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "837648737",
+                    "transactionTimestamp": "2024-11-17T12:00:00+00:00",
+                    "txnId": "TCIP52037513131994",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-18"
+                  },
+                  {
+                    "amount": "1533.00",
+                    "currentBalance": "121417.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "377706402",
+                    "transactionTimestamp": "2024-11-18T13:00:00+00:00",
+                    "txnId": "MVDP06364655837055",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-19"
+                  },
+                  {
+                    "amount": "2629.00",
+                    "currentBalance": "118788.00",
+                    "mode": "UPI",
+                    "narration": "UPI/DE/123123123/GROCERY/SBI/33333333",
+                    "reference": "819544171",
+                    "transactionTimestamp": "2024-11-19T08:00:00+00:00",
+                    "txnId": "ZBKJ15492454660547",
+                    "type": "DEBIT",
+                    "valueDate": "2024-11-20"
+                  }
+                ]
+              }
+            }
+          },
+          "linkRefNumber": "test-ref-001",
+          "maskedAccNumber": "XXXXXXXX1234",
+          "FIstatus": "READY"
+        }
+      ]
+    }
+  ]
+}
