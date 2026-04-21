@@ -10,7 +10,7 @@ Rules:
 
 import io
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from typing import Any, Dict, List, Optional
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
@@ -60,12 +60,11 @@ def generate_pdf(credit_score: int, risk_band: str, rationale: List[str], enrich
         p2.drawOn(canvas, doc.leftMargin, 15)
         canvas.restoreState()
 
-    # --- HEADER ---
     try:
         story.append(Paragraph("CreditSense — Borrower Credit Assessment", header_style))
-        gen_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-        masked_id = f"{consent_id[:8]}..." if consent_id else "unknown"
-        story.append(Paragraph(f"Generated at: {gen_at} | Consent reference: {masked_id}", footer_style))
+        IST = timezone(timedelta(hours=5, minutes=30))
+        gen_at = datetime.now(IST).strftime('%Y-%m-%d %H:%M IST')
+        story.append(Paragraph(f"Generated at: {gen_at} | Consent reference: {consent_id}", footer_style))
         story.append(Spacer(1, 20))
     except Exception as e:
         logger.error("report_pdf_header_failed: %s", type(e).__name__)
