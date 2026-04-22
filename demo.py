@@ -62,7 +62,7 @@ def build_shap_html(shap_weights: dict) -> str:
     ))
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(color="#e2e8f0"), margin=dict(l=10, r=10, t=10, b=10),
+        font=dict(color="#e2e8f0"), margin=dict(l=180, r=10, t=10, b=40),
         height=420,
         xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.1)",
                    zerolinecolor="rgba(255,255,255,0.3)"),
