@@ -31,9 +31,9 @@ from app.report import generate_pdf
 _jinja_env = Environment(loader=FileSystemLoader("templates"), autoescape=True)
 
 # ── Page config ────────────────────────────────────────────────
-st.set_page_config(page_title="CreditSense", page_icon="📊", layout="centered")
+st.set_page_config(page_title="CreditSense", page_icon="◆", layout="centered")
 
-st.title("📊 CreditSense")
+st.title("◆ CreditSense")
 st.caption("Thin-file credit scoring powered by Setu Account Aggregator + XGBoost + SHAP")
 
 PROFILE_FILES = {
@@ -166,7 +166,7 @@ def render_html_report(result: dict) -> str:
 
 
 # ── Profile Buttons ────────────────────────────────────────────
-st.info("💡 **Quick Demo:** Load a synthetic borrower profile through the full scoring pipeline.")
+st.info("**Demo Environment** — Full scoring pipeline running on pre-built Setu FIP-2 transaction profiles with known risk outcomes.")
 col1, col2, col3 = st.columns(3)
 
 with col1:
@@ -176,13 +176,13 @@ with col1:
         st.rerun()
 
 with col2:
-    if st.button("🚜 Gig Worker", use_container_width=True):
+    if st.button("🛵 Gig Worker", use_container_width=True):
         with st.spinner("Running scoring pipeline..."):
             st.session_state.result = run_pipeline("gig_worker")
         st.rerun()
 
 with col3:
-    if st.button("⚠️ High Risk Borrower", use_container_width=True):
+    if st.button("⚠ High Risk Borrower", use_container_width=True):
         with st.spinner("Running scoring pipeline..."):
             st.session_state.result = run_pipeline("high_risk")
         st.rerun()
@@ -191,7 +191,7 @@ with col3:
 if "result" in st.session_state and st.session_state.result:
     result = st.session_state.result
 
-    st.success(f"✅ Pipeline complete — Consent ID: `{result['consent_id']}`")
+    st.success(f"Pipeline complete — Consent ID: `{result['consent_id']}`")
 
     # Render the full HTML report template inline
     html_report = render_html_report(result)
@@ -200,13 +200,13 @@ if "result" in st.session_state and st.session_state.result:
     # PDF download button below the report
     if result.get("pdf_bytes"):
         st.download_button(
-            label="📄 Download PDF Report",
+            label="Download PDF Report",
             data=result["pdf_bytes"],
             file_name=f"CreditSense_{result['consent_id']}.pdf",
             mime="application/pdf",
             use_container_width=True,
         )
 
-    if st.button("🔄 Clear"):
+    if st.button("Clear"):
         del st.session_state.result
         st.rerun()
