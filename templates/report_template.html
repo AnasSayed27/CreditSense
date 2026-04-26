@@ -381,7 +381,7 @@
                         <div class="progress-fill" style="width: var(--emi-ratio-pct);"></div>
                     </div>
                     <div style="display:flex; justify-content:space-between; font-size:12px;">
-                        <span>{{ emi_ratio_pct | round(1) }}% of Income</span>
+                        <span>{{ emi_ratio_pct | round(1) }}% {% if enrichment.emi_summary.emi_ratio_basis == 'income' %}of Income{% elif enrichment.emi_summary.emi_ratio_basis == 'inflow' %}of Inflows (est.){% else %}N/A{% endif %}</span>
                         <span style="color: var(--emi-color); font-weight:600;">{{ enrichment.emi_summary.label }}</span>
                     </div>
                 </div>

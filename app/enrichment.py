@@ -25,6 +25,13 @@ def compute_bounce_timeline(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any
         recent_count = 0
         older_count = 0
         
+        # Use latest transaction as reference point (not today's date)
+        # to avoid stale demo profiles showing 0 recent bounces.
+        data_end = max(
+            (t["timestamp"] for t in cleaned_txns if t.get("timestamp")),
+            default=now,
+        )
+        
         for b in bounces:
             ts = b.get("timestamp")
             if not ts:
@@ -39,8 +46,8 @@ def compute_bounce_timeline(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any
             monthly_events[month_str]["count"] += 1
             monthly_events[month_str]["types"].add(b_type)
             
-            # Period check
-            if (now - ts).days <= 90:
+            # Period check relative to data window, not today
+            if (data_end - ts).days <= 90:
                 recent_count += 1
             else:
                 older_count += 1
@@ -102,7 +109,14 @@ def compute_income_summary(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any]
                         distinct_months.add(ts.strftime("%Y-%m"))
                 months_with_income = max(months_with_income, len(distinct_months), 1)
             
-        days_since = (datetime.now(timezone.utc) - last_ts).days if last_ts else None
+        # Calculate days relative to the most recent transaction in the dataset,
+        # not today's date — avoids stale results when data isn't real-time.
+        data_end = max(
+            (t["timestamp"] for t in cleaned_txns if t.get("timestamp")),
+            default=None,
+        )
+        reference_date = data_end or datetime.now(timezone.utc)
+        days_since = (reference_date - last_ts).days if last_ts else None
         
         logger.info("compute_income_summary success detected=%s", detected)
         return {
@@ -155,18 +169,28 @@ def compute_emi_summary(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any]:
         avg_inflow = getattr(app.features, "_last_avg_inflow", 0.0)
         
         ratio = None
+        ratio_basis = "none"  # Tracks what the denominator actually was
         if income_detected and median_income > 0:
             ratio = float(rounded_emi / median_income)
+            ratio_basis = "income"
         elif avg_inflow > 0:
             # Fallback to total monthly inflow if no "formal" salary detected
             ratio = float(rounded_emi / avg_inflow)
+            ratio_basis = "inflow"
             
+        # Label is dynamic — only show caveat when EMIs were actually found
+        label = (
+            "Minimum detected — informal obligations may be higher"
+            if len(emi_txns) > 0
+            else "No EMI or loan repayments detected"
+        )
         logger.info("compute_emi_summary success count=%d", len(emi_txns))
         return {
             "detected_emi_transactions": len(emi_txns),
             "estimated_monthly_emi": float(rounded_emi),
             "emi_to_income_ratio": ratio,
-            "label": "Minimum detected — informal obligations may be higher"
+            "emi_ratio_basis": ratio_basis,
+            "label": label
         }
     except Exception as e:
         logger.error("compute_emi_summary failure error=%s", type(e).__name__)
@@ -174,7 +198,8 @@ def compute_emi_summary(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any]:
             "detected_emi_transactions": 0,
             "estimated_monthly_emi": 0.0,
             "emi_to_income_ratio": None,
-            "label": "Minimum detected — informal obligations may be higher"
+            "emi_ratio_basis": "none",
+            "label": "No EMI or loan repayments detected"
         }
 
 def compute_data_freshness(fi_result: Any, consent_id: str) -> Dict[str, Any]:
@@ -191,7 +216,9 @@ def compute_data_freshness(fi_result: Any, consent_id: str) -> Dict[str, Any]:
         logger.info("compute_data_freshness fips_count=%d", len(fips_list))
         account_count = 0
         all_timestamps = []
-        
+        global_start_dates = []
+        global_end_dates = []
+
         for fip_entry in fips_list:
             if not isinstance(fip_entry, dict):
                 continue
@@ -213,6 +240,13 @@ def compute_data_freshness(fi_result: Any, consent_id: str) -> Dict[str, Any]:
                     account_inner.get("transactions") or
                     account_inner.get("Transactions") or {}
                 )
+                
+                # Collect startDate and endDate if present
+                sd = txns_block.get("startDate")
+                if sd: global_start_dates.append(sd)
+                ed = txns_block.get("endDate")
+                if ed: global_end_dates.append(ed)
+                
                 txn_list = (
                     txns_block.get("transaction") or
                     txns_block.get("Transaction") or []
@@ -229,8 +263,25 @@ def compute_data_freshness(fi_result: Any, consent_id: str) -> Dict[str, Any]:
         latest = "Unknown"
         months_history = 0
         
-        if all_timestamps:
-            # Parse to find min/max
+        # Primary: Use startDate / endDate from the payload
+        start_dates_parsed = []
+        for d_str in global_start_dates:
+            try: start_dates_parsed.append(datetime.fromisoformat(d_str.replace("Z", "+00:00")))
+            except: pass
+            
+        end_dates_parsed = []
+        for d_str in global_end_dates:
+            try: end_dates_parsed.append(datetime.fromisoformat(d_str.replace("Z", "+00:00")))
+            except: pass
+
+        if start_dates_parsed and end_dates_parsed:
+            min_d = min(start_dates_parsed)
+            max_d = max(end_dates_parsed)
+            earliest = min_d.strftime("%Y-%m")
+            latest = max_d.strftime("%Y-%m")
+            months_history = (max_d.year - min_d.year) * 12 + (max_d.month - min_d.month)
+        elif all_timestamps:
+            # Fallback: Parse to find min/max from individual transactions
             dates = []
             for ts_str in all_timestamps:
                 try:

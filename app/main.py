@@ -224,6 +224,12 @@ def score_endpoint(req: ScoreRequest, background_tasks: BackgroundTasks):
 
     shap_weights = explain_weights(feature_vector)
     enrichment_data = compute_all_enrichment(cleaned, fi_dict, req.consent_id)
+
+    # Inject computed confidence into enrichment for the HTML report template
+    if enrichment_data.get("data_freshness") is not None:
+        enrichment_data["data_freshness"]["overall_confidence"] = data_quality_dict.get(
+            "overall_confidence", "LOW"
+        )
     
     # Store results in memory for HTML report generator
     score_result = {
@@ -480,6 +486,12 @@ async def demo_score_endpoint(payload: dict, background_tasks: BackgroundTasks):
         else feature_vector
     )
     data_quality = DataQuality(**data_quality_dict) # Use app.schemas.DataQuality
+
+    # Inject computed confidence into enrichment for the HTML report template
+    if enrichment_data.get("data_freshness") is not None:
+        enrichment_data["data_freshness"]["overall_confidence"] = data_quality_dict.get(
+            "overall_confidence", "LOW"
+        )
 
     # 7. Store
     report_url = f"http://localhost:8000/report/{consent_id}"

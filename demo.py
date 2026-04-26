@@ -99,6 +99,16 @@ def run_pipeline(profile_name: str) -> dict:
     shap_weights = explain_weights(feature_vector)
     enrichment_data = compute_all_enrichment(cleaned, raw_data, consent_id)
 
+    # Compute data quality and inject confidence into enrichment for the report template
+    data_quality = compute_data_quality(
+        cleaned,
+        list(feature_vector.values()) if hasattr(feature_vector, "values") else feature_vector,
+    )
+    if enrichment_data.get("data_freshness") is not None:
+        enrichment_data["data_freshness"]["overall_confidence"] = data_quality.get(
+            "overall_confidence", "LOW"
+        )
+
     pdf_bytes = generate_pdf(
         credit_score=credit_score,
         risk_band=risk_band,
