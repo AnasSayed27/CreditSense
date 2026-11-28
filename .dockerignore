@@ -1,0 +1,39 @@
+# Environment & secrets
+.env
+*.env
+.env.*
+
+# Git
+.git
+.gitignore
+
+# Python cache & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+
+# Large datasets & raw files
+data/
+raw_test/
+*.xlsx
+*.csv
+mock_setu_data.json
+
+# Generated reports & outputs
+reports/*.pdf
+static/reports/*.pdf
+
+# IDE & OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Audit and documentation scratchpads
+AUDIT_FINDINGS.md

@@ -22,12 +22,17 @@ BOUNCE_KEYWORDS = [
     "ECS RTN",
     "ACH RTN",
     "CHQ RET",
+    "CHQ RTN",
     "INWARD RTN",
+    "INWARD RET",
     "NSF",
     "BOUNCE",
     "MANDATE REJECT",
     "MANDATE FAILED",
-    "RETURN"
+    "ECS RETURN",
+    "NACH RETURN",
+    "CHEQUE RETURN",
+    "CHQ RETURN"
 ]
 
 # Pre-compile regex for performance
@@ -116,7 +121,7 @@ def clean_fi_data(raw_data: Dict[str, Any]) -> List[Dict[str, Any]]:
                 narration = (txn.get("narration") or "").upper()
                 txn_type = txn.get("type", "DEBIT").upper()
 
-                # Bounce Detection (No changes requested)
+                # Bounce Detection
                 is_bounce = False
                 is_bounce_fee = False
                 bounce_type = None
@@ -126,8 +131,11 @@ def clean_fi_data(raw_data: Dict[str, Any]) -> List[Dict[str, Any]]:
                     is_bounce_fee = True
                     bounce_type = "fee"
                 elif BOUNCE_PATTERN.search(narration):
-                    is_bounce = True
-                    bounce_type = "keyword"
+                    # Only DEBIT transactions qualify as outward loan return/bounce defaults
+                    # Exclude non-debit credits (Tax return, refund, purchase return)
+                    if txn_type == "DEBIT" and not any(kw in narration for kw in ["TAX RETURN", "REFUND", "PURCHASE RETURN"]):
+                        is_bounce = True
+                        bounce_type = "keyword"
 
                 is_salary = any(k in narration for k in SALARY_KEYWORDS)
 

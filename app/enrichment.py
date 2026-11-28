@@ -78,7 +78,8 @@ def compute_bounce_timeline(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any
 def compute_income_summary(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Provides high-level income overview with rounded ranges."""
     try:
-        res = app.features._last_income_detection
+        from app.features import detect_income_meta
+        res = detect_income_meta(cleaned_txns)
         detected = res.get("detected", False)
         median_val = res.get("estimated_monthly", 0.0)
         
@@ -139,6 +140,7 @@ def compute_income_summary(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any]
 def compute_emi_summary(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Estimates monthly EMI burden using reliable Setu prefixes."""
     try:
+        from app.features import detect_income_meta
         emi_txns = []
         for t in cleaned_txns:
             if t["type"] != "DEBIT":
@@ -164,9 +166,14 @@ def compute_emi_summary(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any]:
         rounded_emi = round(avg_emi / 100) * 100
             
         # Ratio
-        income_detected = app.features._last_income_detection.get("detected", False)
-        median_income = app.features._last_income_detection.get("estimated_monthly", 0.0)
-        avg_inflow = getattr(app.features, "_last_avg_inflow", 0.0)
+        income_info = detect_income_meta(cleaned_txns)
+        income_detected = income_info.get("detected", False)
+        median_income = income_info.get("estimated_monthly", 0.0)
+        
+        # Calculate avg inflow purely from credits
+        credits = [float(t.get("amount", 0)) for t in cleaned_txns if t.get("type") == "CREDIT"]
+        credit_months = len({t["timestamp"].strftime("%Y-%m") for t in cleaned_txns if t.get("timestamp")}) or 1
+        avg_inflow = sum(credits) / credit_months
         
         ratio = None
         ratio_basis = "none"  # Tracks what the denominator actually was

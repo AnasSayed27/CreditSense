@@ -150,17 +150,65 @@ def detect_recurring_credits(txns: List[Dict[str, Any]]) -> Dict[str, Any]:
         return {"detected": False, "method": "none", "estimated_monthly": 0.0, "months_detected": 0}
 
 
+def detect_income_meta(cleaned_txns: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Pure, thread-safe function to detect salary/income metadata from cleaned transactions.
+    Evaluates keyword markers and recurring credit patterns.
+    """
+    if not cleaned_txns:
+        return {"detected": False, "method": "none", "estimated_monthly": 0.0, "months_detected": 0}
+
+    txns = sorted(
+        cleaned_txns,
+        key=lambda x: x["timestamp"] if x["timestamp"] else datetime.min.replace(tzinfo=timezone.utc),
+    )
+    for t in txns:
+        if "narration_mode" not in t:
+            t["narration_mode"] = parse_narration_prefix(t.get("narration", ""))
+
+    pattern_res = detect_recurring_credits(txns)
+    salary_keywords = ["SALARY", "PAYROLL", "STIPEND", "WAGES"]
+    salary_months_set = set()
+
+    for t in txns:
+        amt = float(t.get("amount", 0.0))
+        if t.get("type") == "CREDIT" and amt >= 8000 and t.get("timestamp"):
+            exclude_modes = {"ATM", "CASH", "CARD"}
+            keyword_match = (
+                t.get("mode") not in exclude_modes and
+                any(kw in t.get("narration", "").upper() for kw in salary_keywords)
+            )
+            pattern_match = False
+            if pattern_res["detected"]:
+                low = pattern_res["estimated_monthly"] * 0.8
+                high = pattern_res["estimated_monthly"] * 1.2
+                if low <= amt <= high:
+                    pattern_match = True
+
+            if keyword_match or (pattern_match and pattern_res.get("is_formal", False)):
+                salary_months_set.add(t["timestamp"].strftime("%Y-%m"))
+
+    salary_months_count = len(salary_months_set)
+    income_detected = (salary_months_count > 0) or pattern_res["detected"]
+    method = "pattern" if pattern_res["detected"] else ("keyword" if (salary_months_count > 0) else "none")
+
+    return {
+        "detected": income_detected,
+        "method": method,
+        "estimated_monthly": float(pattern_res.get("estimated_monthly", 0.0)),
+        "months_detected": salary_months_count
+    }
+
+
 def compute_data_quality(
     cleaned_txns: list, 
-    feature_vector: list[float]
+    feature_vector: list[float] | None = None
 ) -> dict:
     """
-    Computes reliability indicators for this score.
+    Computes reliability indicators for this score purely from cleaned transactions.
     Returns dict with months_available, balance_data_complete, income_detected, etc.
     """
     try:
-        global _last_income_detection
-        
         # 1. Months available (at least 1 txn)
         months = {t["timestamp"].strftime("%Y-%m") for t in cleaned_txns if t.get("timestamp")}
         months_available = len(months)
@@ -170,9 +218,10 @@ def compute_data_quality(
         zero_balance_count = sum(1 for t in txns_with_balance if t["balance"] == 0.0)
         balance_data_complete = (zero_balance_count / len(txns_with_balance)) < 0.3 if txns_with_balance else False
         
-        # 3. Income info from _last_income_detection
-        income_detected = _last_income_detection.get("detected", False)
-        income_method = _last_income_detection.get("method", "none")
+        # 3. Income info computed purely from transactions (thread-safe)
+        income_info = detect_income_meta(cleaned_txns)
+        income_detected = income_info.get("detected", False)
+        income_method = income_info.get("method", "none")
         
         # 4. Sufficient history (6+ months)
         sufficient_history = months_available >= 6
@@ -397,9 +446,16 @@ def extract_features(cleaned_txns: List[Dict[str, Any]]) -> OrderedDict:
     large_credits = [t for t in txns if t["type"] == "CREDIT" and float(t.get("amount", 0)) >= 40000]
     large_credit_count = len(large_credits) / max(len(txns), 1)
 
-    # ── F14: night_txn_ratio (hours 22 to 5 inclusive, UTC) ────
-    # User Requirement: evaluate in UTC directly, no conversion
-    night_txns = [t for t in txns if t["timestamp"] and (t["timestamp"].hour >= 22 or t["timestamp"].hour <= 5)]
+    # ── F14: night_txn_ratio (hours 22:00 to 05:00 inclusive in IST) ──
+    from datetime import timedelta, timezone as dt_timezone
+    ist_tz = dt_timezone(timedelta(hours=5, minutes=30))
+    night_txns = []
+    for t in txns:
+        if t["timestamp"]:
+            ts = t["timestamp"]
+            ist_ts = ts.astimezone(ist_tz) if ts.tzinfo else ts + timedelta(hours=5, minutes=30)
+            if ist_ts.hour >= 22 or ist_ts.hour <= 5:
+                night_txns.append(t)
     night_txn_ratio = len(night_txns) / max(len(txns), 1)
 
     # ── F15: refund_count ──────────────────────────────────────

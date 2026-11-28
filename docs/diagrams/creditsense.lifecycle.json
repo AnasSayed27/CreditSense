@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "CreditSense — Consent & Underwriting State Lifecycle",
+    "viewBox": [980, 680],
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "happy-path-rail",
+        "label": "Happy path underwriting rail",
+        "focus": ["initiated", "active", "session", "scoring", "delivered"],
+        "note": "Follow the applicant from consent creation to synchronous ML scoring and PDF delivery."
+      },
+      {
+        "id": "polling-and-timeout",
+        "label": "Bank FIP polling & timeout",
+        "focus": ["session", "poll_wait", "session_timeout"],
+        "note": "Inspect asynchronous bank statement packaging and 30-second timeout handling."
+      },
+      {
+        "id": "compliance-and-audit",
+        "label": "DPDP revocation & statutory audit",
+        "focus": ["delivered", "dpdp_revoke", "audit_committed"],
+        "note": "Track post-decision statutory 7-year audit retention and DPDP consent revocation."
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "main", "label": "Underwriting lifecycle phases" },
+    { "id": "waiting", "label": "Asynchronous wait & edge recovery" },
+    { "id": "terminal", "label": "Terminal & statutory exits" }
+  ],
+  "states": [
+    { "id": "initiated", "type": "start", "label": "Consent Initiated", "sublabel": "VUA @onemoney handle", "lane": "main", "col": 0, "step": "01", "tag": "pending" },
+    { "id": "active", "type": "active", "label": "Consent Active", "sublabel": "OTP webhook verified", "lane": "main", "col": 1, "step": "02", "tag": "verified" },
+    { "id": "session", "type": "decision", "label": "Session Polling", "sublabel": "Setu /v2/sessions", "lane": "main", "col": 2, "step": "03", "tag": "in-progress" },
+    { "id": "scoring", "type": "active", "label": "ML Inference", "sublabel": "Dual XGBoost + SHAP", "lane": "main", "col": 3, "step": "04", "tag": "scoring" },
+    { "id": "delivered", "type": "success", "label": "Score Delivered", "sublabel": "Memo & PDF returned", "lane": "main", "col": 4, "step": "05", "tag": "success" },
+
+    { "id": "poll_wait", "type": "waiting", "label": "Bank Packaging", "sublabel": "FIP crypto assembly", "lane": "waiting", "col": 0, "tag": "backoff" },
+    { "id": "zero_floor", "type": "waiting", "label": "Zero-Txn Clamp", "sublabel": "Score 300 floor vector", "lane": "waiting", "col": 1, "tag": "thin-file" },
+    { "id": "dpdp_revoke", "type": "waiting", "label": "DPDP Revocation", "sublabel": "Consent withdrawn", "lane": "waiting", "col": 2, "tag": "compliance" },
+
+    { "id": "session_timeout", "type": "failure", "label": "FIP Unavailable", "sublabel": "Bank timeout > 30s", "lane": "terminal", "col": 0, "tag": "terminal" },
+    { "id": "malformed", "type": "failure", "label": "Payload Rejected", "sublabel": "Corrupted FIP-2 JSON", "lane": "terminal", "col": 1, "tag": "terminal" },
+    { "id": "audit_committed", "type": "success", "label": "7-Yr Audit Sealed", "sublabel": "SHA-256 PDF committed", "lane": "terminal", "col": 2, "tag": "statutory" }
+  ],
+  "transitions": [
+    { "from": "session", "to": "poll_wait", "variant": "security", "route": "straight", "fromSide": "bottom", "toSide": "top" },
+    { "from": "poll_wait", "to": "session_timeout", "variant": "security", "route": "straight", "fromSide": "bottom", "toSide": "top" },
+    { "from": "scoring", "to": "zero_floor", "variant": "security", "route": "straight", "fromSide": "bottom", "toSide": "top" },
+    { "from": "zero_floor", "to": "malformed", "variant": "security", "route": "straight", "fromSide": "bottom", "toSide": "top" },
+    { "from": "delivered", "to": "dpdp_revoke", "variant": "dashed", "route": "straight", "fromSide": "bottom", "toSide": "top" },
+    { "from": "dpdp_revoke", "to": "audit_committed", "variant": "emphasis", "route": "straight", "fromSide": "bottom", "toSide": "top" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Consent to Scoring Rail",
+      "items": [
+        "Applicant begins in Consent Initiated via VUA handle",
+        "Transition to Active occurs upon HMAC-verified webhook delivery",
+        "Synchronous scoring completes with a tamper-proof ReportLab PDF memo"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Asynchronous Recovery",
+      "items": [
+        "Bank packaging enters bounded exponential backoff (1s interval, max 30 polls)",
+        "Zero-transaction accounts clamped safely to Score 300 without mutating global state",
+        "FIP downtime exits cleanly with 504 Gateway Timeout and client retry instructions"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Statutory Governance",
+      "items": [
+        "DPDP Right to Erasure purges raw banking statements upon consent revocation",
+        "RBI Master Directions mandate retaining derived 20-D features and PDF hash for 7 years",
+        "Separation of raw PII from statutory audit records eliminates regulatory collision"
+      ]
+    }
+  ]
+}

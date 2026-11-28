@@ -133,7 +133,7 @@ def consent_status(consent_id: str):
 # ---------------------------------------------------------------------------
 
 @app.post("/score", response_model=ScoreResponse)
-def score_endpoint(req: ScoreRequest, background_tasks: BackgroundTasks):
+def score_endpoint(req: ScoreRequest, background_tasks: BackgroundTasks, request: Request):
     """
     Full scoring pipeline: consent → data session → FI data → clean → features → score + rationale.
 
@@ -143,6 +143,7 @@ def score_endpoint(req: ScoreRequest, background_tasks: BackgroundTasks):
     """
     start = time.time()
     settings = get_settings()
+    base_url = str(request.base_url).rstrip("/")
 
     # Step 1: Check consent is ACTIVE
     consent_result = check_consent_status(req.consent_id, poll_interval=1, max_polls=1)
@@ -239,7 +240,7 @@ def score_endpoint(req: ScoreRequest, background_tasks: BackgroundTasks):
         "rationale": rationale,
         "shap_weights": shap_weights,
         "enrichment": enrichment_data,
-        "report_url": f"http://localhost:8000/report/{req.consent_id}",
+        "report_url": f"{base_url}/report/{req.consent_id}",
         "scored_at": datetime.now(timezone.utc).isoformat()
     }
     _score_store[req.consent_id] = score_result
@@ -257,14 +258,17 @@ def score_endpoint(req: ScoreRequest, background_tasks: BackgroundTasks):
         data_quality.income_detection_method,
     )
 
-    # Synchronously generate PDF
-    generate_pdf(
-        credit_score=credit_score,
-        risk_band=risk_band,
-        rationale=rationale,
-        enrichment=enrichment_data,
-        consent_id=req.consent_id
-    )
+    # Generate PDF (with safety fallback so errors don't crash scoring)
+    try:
+        generate_pdf(
+            credit_score=credit_score,
+            risk_band=risk_band,
+            rationale=rationale,
+            enrichment=enrichment_data,
+            consent_id=req.consent_id
+        )
+    except Exception as exc:
+        logger.error("score_pdf_generation_failed consent_id=%s error=%s", req.consent_id, type(exc).__name__)
 
     return ScoreResponse(
         consent_id=req.consent_id,
@@ -494,7 +498,8 @@ async def demo_score_endpoint(payload: dict, background_tasks: BackgroundTasks):
         )
 
     # 7. Store
-    report_url = f"http://localhost:8000/report/{consent_id}"
+    base_url = str(request.base_url).rstrip("/")
+    report_url = f"{base_url}/report/{consent_id}"
     score_result = {
         "consent_id": consent_id, # Added consent_id to score_result
         "credit_score": credit_score,
@@ -519,8 +524,176 @@ async def demo_score_endpoint(payload: dict, background_tasks: BackgroundTasks):
     )
     
     return ScoreResponse(**score_result)
+
+
+# ---------------------------------------------------------------------------
+# POST /sandbox/score (Accept raw Setu FIP-2 JSON, no AA credentials needed)
 # ---------------------------------------------------------------------------
 
+@app.post("/sandbox/score", response_model=ScoreResponse)
+async def sandbox_score_endpoint(request: Request, background_tasks: BackgroundTasks):
+    """
+    Sandbox scoring endpoint for prospect developers.
+    
+    Accepts any valid Setu FIP-2 JSON payload directly in the request body.
+    No Setu credentials, no real consent flow, no AA connection required.
+    Runs the identical production pipeline:
+      raw JSON → clean → features → score → explain → enrich → PDF
+    
+    Use this to test your data format and validate output before going live.
+    
+    Rate limit: No auth required, but payload capped at 10MB.
+    """
+    start = time.time()
+
+    # --- 1. Read and validate raw body ---
+    raw_body = await request.body()
+    if not raw_body:
+        return _error_response(
+            "EMPTY_PAYLOAD",
+            "Request body is empty. Send a Setu FIP-2 JSON payload.",
+            400,
+        )
+
+    # Hard cap: 10MB to prevent abuse
+    MAX_PAYLOAD_BYTES = 10 * 1024 * 1024
+    if len(raw_body) > MAX_PAYLOAD_BYTES:
+        return _error_response(
+            "PAYLOAD_TOO_LARGE",
+            "Payload exceeds 10MB limit. Ensure you are sending a single borrower's FIP-2 data.",
+            413,
+        )
+
+    # --- 2. Parse JSON ---
+    try:
+        raw_data = json.loads(raw_body)
+    except json.JSONDecodeError as e:
+        return _error_response(
+            "INVALID_JSON",
+            f"Could not parse request body as JSON: {e.msg} (line {e.lineno}, col {e.colno}).",
+            400,
+        )
+
+    if not isinstance(raw_data, dict):
+        return _error_response(
+            "INVALID_PAYLOAD_STRUCTURE",
+            "Payload must be a JSON object (dict). Expected the root of a Setu FIP-2 response.",
+            400,
+        )
+
+    # --- 3. Sanity-check: must contain at least one recognised top-level key ---
+    # Accepted formats: real Setu FIP-2 (key: "data") or our legacy wrapper (key: "fips")
+    has_data = bool(raw_data.get("data") or raw_data.get("fips"))
+    if not has_data:
+        return _error_response(
+            "UNRECOGNISED_PAYLOAD_FORMAT",
+            (
+                "Payload must be a Setu FIP-2 response containing a top-level 'data' or 'fips' key. "
+                "Check our docs or use POST /demo/score with a pre-built profile to see the expected structure."
+            ),
+            422,
+        )
+
+    # --- 4. Generate deterministic-ish sandbox consent ID ---
+    sandbox_id = f"SANDBOX-{random.randint(10000, 99999)}"
+
+    # --- 5. Run the full production pipeline ---
+    try:
+        # Clean
+        cleaned = clean_fi_data(raw_data)
+    except Exception as e:
+        logger.error("sandbox_clean_failed sandbox_id=%s error=%s", sandbox_id, type(e).__name__)
+        return _error_response(
+            "CLEANING_FAILED",
+            "Failed to parse transaction data from the provided payload. Verify your FIP-2 structure.",
+            422,
+        )
+
+    try:
+        # Features
+        feature_vector = extract_features(cleaned)
+    except Exception as e:
+        logger.error("sandbox_features_failed sandbox_id=%s error=%s", sandbox_id, type(e).__name__)
+        return _error_response(
+            "FEATURE_EXTRACTION_FAILED",
+            "Feature extraction failed. The payload may have been cleaned to zero transactions.",
+            422,
+        )
+
+    # Score, explain, enrich — each wrapped individually so one failure
+    # doesn't kill the entire response.
+    try:
+        credit_score = score(feature_vector)
+        risk_band = get_band(credit_score)
+        rationale = explain(feature_vector, top_n=3)
+        shap_weights = explain_weights(feature_vector)
+    except Exception as e:
+        logger.error("sandbox_scoring_failed sandbox_id=%s error=%s", sandbox_id, type(e).__name__)
+        return _error_response(
+            "SCORING_FAILED",
+            "Model inference failed unexpectedly. Please contact support with your sandbox_id.",
+            500,
+        )
+
+    try:
+        enrichment_data = compute_all_enrichment(cleaned, raw_data, sandbox_id)
+    except Exception as e:
+        logger.warning("sandbox_enrichment_failed sandbox_id=%s error=%s", sandbox_id, type(e).__name__)
+        enrichment_data = {"consent_id": sandbox_id}  # Enrichment failure is non-fatal
+
+    try:
+        data_quality_dict = compute_data_quality(
+            cleaned,
+            list(feature_vector.values()) if hasattr(feature_vector, "values") else feature_vector,
+        )
+        data_quality = DataQuality(**data_quality_dict)
+    except Exception as e:
+        logger.warning("sandbox_quality_failed sandbox_id=%s error=%s", sandbox_id, type(e).__name__)
+        data_quality = DataQuality()
+
+    # Inject confidence badge into enrichment for HTML report rendering
+    if isinstance(enrichment_data.get("data_freshness"), dict):
+        enrichment_data["data_freshness"]["overall_confidence"] = data_quality_dict.get(
+            "overall_confidence", "LOW"
+        )
+
+    # --- 6. Store result for /report/{consent_id} HTML endpoint ---
+    base_url = str(request.base_url).rstrip("/")
+    report_url = f"{base_url}/report/{sandbox_id}"
+    score_result = {
+        "consent_id": sandbox_id,
+        "credit_score": credit_score,
+        "risk_band": risk_band,
+        "rationale": rationale,
+        "shap_weights": shap_weights,
+        "data_quality": data_quality,
+        "enrichment": enrichment_data,
+        "report_url": report_url,
+        "scored_at": datetime.now(timezone.utc).isoformat(),
+    }
+    _score_store[sandbox_id] = score_result
+
+    # --- 7. Generate PDF (non-fatal if it fails) ---
+    try:
+        generate_pdf(
+            credit_score=credit_score,
+            risk_band=risk_band,
+            rationale=rationale,
+            enrichment=enrichment_data,
+            consent_id=sandbox_id,
+        )
+    except Exception as e:
+        logger.warning("sandbox_pdf_failed sandbox_id=%s error=%s", sandbox_id, type(e).__name__)
+
+    logger.info(
+        "sandbox_pipeline_complete sandbox_id=%s score=%d band=%s latency=%.2fs txns=%d",
+        sandbox_id, credit_score, risk_band, time.time() - start, len(cleaned),
+    )
+
+    return ScoreResponse(**score_result)
+
+
+# ---------------------------------------------------------------------------
 @app.post("/notifications")
 async def notifications(request: Request, x_setu_signature: str | None = Header(default=None)):
     """
@@ -574,5 +747,12 @@ async def notifications(request: Request, x_setu_signature: str | None = Header(
 
 @app.get("/debug/{consent_id}")
 def debug_score_store(consent_id: str):
-    """Return the raw in-memory data for a consent ID."""
+    """Return the raw in-memory data for a consent ID (locked in production)."""
+    settings = get_settings()
+    if not settings.debug and settings.environment != "development":
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Debug endpoint is disabled in production.",
+        )
     return _score_store.get(consent_id, {"error": "Not found in _score_store"})
+

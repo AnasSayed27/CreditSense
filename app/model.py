@@ -210,7 +210,26 @@ def get_band(credit_score: int) -> str:
         return "Very High Risk"
 
 
+# ---------------------------------------------------------------------------
+# THREAD SAFETY & FLOOR VECTOR UTILITIES
+# ---------------------------------------------------------------------------
+
+# DEPRECATION / THREAD-SAFETY NOTE:
+# _last_score_was_floor is maintained only for legacy backward compatibility.
+# In concurrent environments, explain() and explain_full() directly call is_zero_floor_vector()
+# on the input vector to guarantee 100% thread-safe isolation.
 _last_score_was_floor = False
+
+
+def is_zero_floor_vector(feature_vector: Union[List[float], OrderedDict, dict, np.ndarray]) -> bool:
+    """
+    Check if the input feature vector is completely zero (all 20 features near zero).
+    Only vectors where all 20 features are zero (empty/dormant statements) are clamped to 300.
+    Thin-file borrowers with 15-19 zeroes who have clean positive inflow/balance are NOT clamped.
+    """
+    x = _to_array(feature_vector) if not isinstance(feature_vector, np.ndarray) else feature_vector
+    return bool(int(np.sum(np.abs(x) < 1e-9)) == 20)
+
 
 def score(feature_vector: Union[List[float], OrderedDict, dict]) -> int:
     """
@@ -228,8 +247,8 @@ def score(feature_vector: Union[List[float], OrderedDict, dict]) -> int:
     _last_score_was_floor = False
 
     x = _to_array(feature_vector)  # shape (1, 20)
-    if int(np.sum(np.abs(x) < 1e-9)) > 15:
-        logger.warning("score_floor_applied: near-zero vector detected — returning minimum score")
+    if is_zero_floor_vector(x):
+        logger.warning("score_floor_applied: all-zero vector detected (20/20 zero) — returning minimum score 300")
         _last_score_was_floor = True
         return 300
 
@@ -270,8 +289,9 @@ def explain(
     """
     Return plain-English rationale for the top N SHAP contributors.
     Uses blended SHAP from both models for consistency with score.
+    Thread-safe: checks vector directly via is_zero_floor_vector().
     """
-    if getattr(sys.modules[__name__], "_last_score_was_floor", False):
+    if is_zero_floor_vector(feature_vector):
         return [
             "Insufficient transaction history to assess creditworthiness",
             "No financial activity detected in the linked accounts",
@@ -307,8 +327,9 @@ def explain_full(
 ) -> List[str]:
     """
     Return plain-English rationale for ALL features with non-zero blended SHAP values.
+    Thread-safe: checks vector directly via is_zero_floor_vector().
     """
-    if getattr(sys.modules[__name__], "_last_score_was_floor", False):
+    if is_zero_floor_vector(feature_vector):
         return [
             "Insufficient transaction history to assess creditworthiness",
             "No financial activity detected in the linked accounts",

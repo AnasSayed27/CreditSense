@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CreditSense — Underwriter Decision Gates & Risk Policy Workflow",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "instant-approval",
+        "label": "Instant prime approval",
+        "focus": ["app_submit", "data_verify", "knockout_gate", "ml_score", "score_router", "auto_approve", "disburse"],
+        "note": "Follow healthy thin-file applicant from intake through hard knockouts and ML scoring to instant approval."
+      },
+      {
+        "id": "knockout-path",
+        "label": "Hard knockout auto-decline",
+        "focus": ["data_verify", "knockout_gate", "auto_reject"],
+        "note": "Identify hard policy knockouts (frequent loan bounces or zero balances) rejected before ML inference."
+      },
+      {
+        "id": "manual-review-desk",
+        "label": "Borderline underwriter review",
+        "focus": ["ml_score", "score_router", "manual_review", "disburse"],
+        "note": "Route high-risk or borderline scores to human loan officers with SHAP feature rationales."
+      }
+    ]
+  },
+  "lanes": [
+    { "id": "intake", "label": "Applicant Intake" },
+    { "id": "policy", "label": "Risk Policy Rules" },
+    { "id": "underwriting", "label": "ML Scoring & Decisioning" },
+    { "id": "fulfillment", "label": "Loan Fulfillment & Audit" },
+    { "id": "exceptions", "label": "Adverse Actions & Manual Review", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "phase_intake", "label": "Intake & Verify", "fromCol": 0, "toCol": 1 },
+    { "id": "phase_policy", "label": "Knockouts & Scoring", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "phase_decision", "label": "Decision & Offer", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": [
+    "app_submit",
+    "data_verify",
+    "knockout_gate",
+    "ml_score",
+    "score_router",
+    "auto_approve",
+    "disburse"
+  ],
+  "nodes": [
+    { "id": "app_submit", "lane": "intake", "col": 0, "type": "frontend", "label": "App Submit", "sublabel": "mobile + VUA", "width": 124 },
+    { "id": "data_verify", "lane": "intake", "col": 1, "type": "backend", "label": "Data Verify", "sublabel": "FIP-2 statement check", "width": 124 },
+
+    { "id": "knockout_gate", "lane": "policy", "col": 2, "type": "security", "label": "Knockout Gate", "sublabel": "bounces & zero EOM", "tag": "hard rules", "width": 124 },
+    { "id": "auto_reject", "lane": "exceptions", "col": 2, "type": "security", "label": "Auto Decline", "sublabel": "adverse action notice", "width": 124 },
+
+    { "id": "ml_score", "lane": "underwriting", "col": 3, "type": "backend", "label": "Dual ML Score", "sublabel": "XGBoost 300–900", "tag": "CIBIL + Bank", "width": 124 },
+
+    { "id": "score_router", "lane": "underwriting", "col": 4, "type": "backend", "label": "Risk Router", "sublabel": "band segmentation", "width": 124 },
+    { "id": "manual_review", "lane": "exceptions", "col": 4, "type": "security", "label": "Underwriter Desk", "sublabel": "SHAP waterfall review", "width": 124 },
+
+    { "id": "auto_approve", "lane": "fulfillment", "col": 5, "type": "backend", "label": "Auto Approve", "sublabel": "score >= 750", "width": 124 },
+    { "id": "disburse", "lane": "fulfillment", "col": 5, "type": "cloud", "label": "Disbursal & Memo", "sublabel": "signed PDF memo", "tag": "SHA-256", "width": 124, "yOffset": 80 }
+  ],
+  "edges": [
+    { "from": "app_submit", "to": "data_verify" },
+    { "from": "data_verify", "to": "knockout_gate", "label": "statement ok", "variant": "emphasis" },
+    { "from": "knockout_gate", "to": "ml_score", "label": "policy pass", "variant": "emphasis" },
+    { "from": "knockout_gate", "to": "auto_reject", "label": "bounces >= 3", "variant": "security", "role": "error" },
+    { "from": "ml_score", "to": "score_router", "label": "score + SHAP", "variant": "emphasis" },
+    { "from": "score_router", "to": "auto_approve", "label": "score >= 750", "variant": "emphasis" },
+    { "from": "score_router", "to": "manual_review", "label": "450-749 review", "variant": "security", "role": "branch" },
+    { "from": "auto_approve", "to": "disburse" },
+    { "from": "manual_review", "to": "disburse", "label": "officer signoff", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Hard Knockout Policies",
+      "items": [
+        "ECS/NACH loan bounces >= 3 trigger immediate auto-rejection",
+        "More than 2 months with zero end-of-month balance fails underwriting intake",
+        "Prevents compute waste on unviable loan candidates before ML inference"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Continuous ML Scoring",
+      "items": [
+        "Dual XGBoost ensemble dynamically weighs bureau vs behavioral statement features",
+        "Score >= 750 receives instant automated prime rate credit terms",
+        "Score between 450 and 749 routes to human underwriters with SHAP rationales"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Governance & Verification",
+      "items": [
+        "validate_and_freeze.py runs automated CI regression testing on release candidates",
+        "Archetype profiles (stable, gig, high-risk) verified to prevent model drift",
+        "Every loan approved commits a SHA-256 stamped ReportLab PDF memo for legal compliance"
+      ]
+    }
+  ]
+}

@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     api_host: str = "0.0.0.0"
     api_port: int = 8000
 
+    # Environment and Debug mode (disabled by default in production)
+    environment: str = "production"
+    debug: bool = False
+
     class Config:
         """Reads .env file from project root."""
 

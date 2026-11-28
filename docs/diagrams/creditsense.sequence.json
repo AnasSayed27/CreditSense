@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "CreditSense \u2014 Account Aggregator Protocol & Scoring Flow",
+    "viewBox": [
+      1060,
+      840
+    ],
+    "column_fit": "spread",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "consent-initiation",
+        "label": "Consent Initiation & Handshake",
+        "focus": [
+          "lender",
+          "api",
+          "setu",
+          "borrower"
+        ],
+        "note": "Initiate user consent request and retrieve the regulated AA approval URL."
+      },
+      {
+        "id": "webhook-notification",
+        "label": "Authorization & Webhook Delivery",
+        "focus": [
+          "borrower",
+          "onemoney",
+          "setu",
+          "api"
+        ],
+        "note": "Borrower authorizes statement sharing via OTP, triggering an HMAC-signed webhook."
+      },
+      {
+        "id": "scoring-execution",
+        "label": "Data Session & Synchronous Scoring",
+        "focus": [
+          "lender",
+          "api",
+          "setu",
+          "fip",
+          "ml_engine"
+        ],
+        "note": "Fetch encrypted FIP-2 banking payload and execute dual XGBoost inference."
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "lender",
+      "type": "frontend",
+      "label": "Lender Portal",
+      "sublabel": "demo.py & REST"
+    },
+    {
+      "id": "borrower",
+      "type": "external",
+      "label": "Borrower",
+      "sublabel": "Mobile User"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI Core",
+      "sublabel": "app/main.py :8080"
+    },
+    {
+      "id": "setu",
+      "type": "cloud",
+      "label": "Setu AA Gateway",
+      "sublabel": "FIU Gateway"
+    },
+    {
+      "id": "onemoney",
+      "type": "security",
+      "label": "Onemoney AA",
+      "sublabel": "NBFC-AA Webview"
+    },
+    {
+      "id": "fip",
+      "type": "external",
+      "label": "Bank FIP",
+      "sublabel": "HDFC / ICICI / SBI"
+    },
+    {
+      "id": "ml_engine",
+      "type": "backend",
+      "label": "ML & Memo Engine",
+      "sublabel": "Dual XGBoost + PDF"
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 320,
+      "label": "Phase 1: Consent Initiation"
+    },
+    {
+      "from": 330,
+      "to": 465,
+      "label": "Phase 2: Authorization & Webhook"
+    },
+    {
+      "from": 475,
+      "to": 645,
+      "label": "Phase 3: Financial Data Retrieval"
+    },
+    {
+      "from": 655,
+      "to": 760,
+      "label": "Phase 4: ML Inference & Memo Delivery"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "lender",
+      "to": "api",
+      "y": 165,
+      "label": "POST /consent/initiate (mobile)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m2",
+      "from": "api",
+      "to": "setu",
+      "y": 200,
+      "label": "POST /v2/consents (VUA + date range)",
+      "variant": "security"
+    },
+    {
+      "id": "m3",
+      "from": "setu",
+      "to": "api",
+      "y": 235,
+      "label": "201 {consent_id, url}",
+      "variant": "return"
+    },
+    {
+      "id": "m4",
+      "from": "api",
+      "to": "lender",
+      "y": 270,
+      "label": "200 InitiateResponse",
+      "variant": "return"
+    },
+    {
+      "id": "m5",
+      "from": "lender",
+      "to": "borrower",
+      "y": 305,
+      "label": "Redirect to AA approval URL",
+      "variant": "default"
+    },
+    {
+      "id": "m6",
+      "from": "borrower",
+      "to": "onemoney",
+      "y": 345,
+      "label": "Enter OTP on Onemoney Webview",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m7",
+      "from": "onemoney",
+      "to": "setu",
+      "y": 380,
+      "label": "Consent ACTIVE signed artifact",
+      "variant": "security"
+    },
+    {
+      "id": "m8",
+      "from": "setu",
+      "to": "api",
+      "y": 415,
+      "label": "POST /notifications (HMAC-SHA256)",
+      "variant": "security"
+    },
+    {
+      "id": "m9",
+      "from": "api",
+      "to": "setu",
+      "y": 450,
+      "label": "200 {status: ok}",
+      "variant": "return"
+    },
+    {
+      "id": "m10",
+      "from": "lender",
+      "to": "api",
+      "y": 490,
+      "label": "POST /score (consent_id)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m11",
+      "from": "api",
+      "to": "setu",
+      "y": 525,
+      "label": "POST /v2/sessions (create data session)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m12",
+      "from": "setu",
+      "to": "fip",
+      "y": 560,
+      "label": "Request encrypted statement",
+      "variant": "security"
+    },
+    {
+      "id": "m13",
+      "from": "fip",
+      "to": "setu",
+      "y": 595,
+      "label": "Signed FIP-2 encrypted data",
+      "variant": "return"
+    },
+    {
+      "id": "m14",
+      "from": "setu",
+      "to": "api",
+      "y": 630,
+      "label": "200 GET /v2/sessions/{id}",
+      "variant": "return"
+    },
+    {
+      "id": "m15",
+      "from": "api",
+      "to": "ml_engine",
+      "y": 670,
+      "label": "Clean, 20-D vector & ensemble",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m16",
+      "from": "ml_engine",
+      "to": "api",
+      "y": 705,
+      "label": "Score, SHAP rationales & PDF",
+      "variant": "return"
+    },
+    {
+      "id": "m17",
+      "from": "api",
+      "to": "lender",
+      "y": 740,
+      "label": "200 ScoreResponse (Score, Band, PDF URL)",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "lender",
+      "from": 160,
+      "to": 275,
+      "type": "frontend"
+    },
+    {
+      "participant": "api",
+      "from": 165,
+      "to": 270,
+      "type": "backend"
+    },
+    {
+      "participant": "setu",
+      "from": 195,
+      "to": 240,
+      "type": "cloud"
+    },
+    {
+      "participant": "borrower",
+      "from": 340,
+      "to": 385,
+      "type": "external"
+    },
+    {
+      "participant": "onemoney",
+      "from": 340,
+      "to": 385,
+      "type": "security"
+    },
+    {
+      "participant": "setu",
+      "from": 375,
+      "to": 455,
+      "type": "cloud"
+    },
+    {
+      "participant": "api",
+      "from": 410,
+      "to": 455,
+      "type": "backend"
+    },
+    {
+      "participant": "lender",
+      "from": 485,
+      "to": 745,
+      "type": "frontend"
+    },
+    {
+      "participant": "api",
+      "from": 490,
+      "to": 740,
+      "type": "backend"
+    },
+    {
+      "participant": "setu",
+      "from": 520,
+      "to": 635,
+      "type": "cloud"
+    },
+    {
+      "participant": "fip",
+      "from": 555,
+      "to": 600,
+      "type": "external"
+    },
+    {
+      "participant": "ml_engine",
+      "from": 665,
+      "to": 710,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Consent Handshake",
+      "items": [
+        "VUA-based consent creation via Setu FIU client (/consent/initiate)",
+        "Borrower logs in directly with regulated NBFC-AA (Onemoney)",
+        "Zero password or credential leakage to underwriter application"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Security & Webhook",
+      "items": [
+        "Webhook authenticated via HMAC-SHA256 signature in x-setu-signature",
+        "Timestamp validation prevents replay attacks during consent updates",
+        "Statutory compliance under India DPDP Act and RBI Master Directions"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Synchronous Inference",
+      "items": [
+        "Two-stage data fetch: session creation followed by FIP-2 package download",
+        "Dual XGBoost ensemble (CIBIL bureau + behavioral statement) with dynamic weighting",
+        "Local Shapley values (SHAP) compiled alongside SHA-256 stamped ReportLab PDF"
+      ]
+    }
+  ]
+}

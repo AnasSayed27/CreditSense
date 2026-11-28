@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "CreditSense \u2014 ML Feature Pipeline & Explainability Lineage",
+    "viewBox": [
+      1080,
+      560
+    ],
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "sanitization-path",
+        "label": "Statement Sanitization",
+        "focus": [
+          "raw_fip",
+          "cleaner",
+          "bounces",
+          "quality",
+          "vector"
+        ],
+        "note": "Filter duplicates, match 72h transaction reversals, and extract 20-D financial features."
+      },
+      {
+        "id": "ensemble-inference",
+        "label": "Dual XGBoost Ensemble",
+        "focus": [
+          "vector",
+          "model_a",
+          "model_b",
+          "blend"
+        ],
+        "note": "Slice 13 bureau features for Model A and 20 features for Model B, blending probabilities by borrower profile."
+      },
+      {
+        "id": "explainability-delivery",
+        "label": "SHAP Rationales & Audit Delivery",
+        "focus": [
+          "blend",
+          "shap",
+          "score",
+          "memo"
+        ],
+        "note": "Compute local Shapley feature contributions and compile cryptographic ReportLab PDF memo."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "Ingest"
+    },
+    {
+      "label": "Sanitize"
+    },
+    {
+      "label": "Engineer"
+    },
+    {
+      "label": "Inference"
+    },
+    {
+      "label": "Deliver"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "raw_fip",
+      "type": "external",
+      "label": "FIP-2 Statement",
+      "sublabel": "Setu bank JSON",
+      "stage": 0,
+      "row": 1,
+      "tag": "encrypted"
+    },
+    {
+      "id": "quality",
+      "type": "security",
+      "label": "Data Quality",
+      "sublabel": "Freshness & coverage",
+      "stage": 1,
+      "row": 0,
+      "tag": "eval"
+    },
+    {
+      "id": "cleaner",
+      "type": "backend",
+      "label": "Statement Cleaner",
+      "sublabel": "Deduplicate & 72h",
+      "stage": 1,
+      "row": 1,
+      "tag": "cleaner.py"
+    },
+    {
+      "id": "bounces",
+      "type": "backend",
+      "label": "Bounce Classifier",
+      "sublabel": "ECS / NACH regex",
+      "stage": 1,
+      "row": 2,
+      "tag": "returns"
+    },
+    {
+      "id": "vector",
+      "type": "backend",
+      "label": "20-D Vector",
+      "sublabel": "app/features.py",
+      "stage": 2,
+      "row": 1,
+      "tag": "vector"
+    },
+    {
+      "id": "model_a",
+      "type": "backend",
+      "label": "Model A (Bureau)",
+      "sublabel": "13 CIBIL features",
+      "stage": 3,
+      "row": 0,
+      "tag": "CIBIL"
+    },
+    {
+      "id": "blend",
+      "type": "backend",
+      "label": "Dynamic Ensemble",
+      "sublabel": "Regime classifier",
+      "stage": 3,
+      "row": 1,
+      "tag": "weights"
+    },
+    {
+      "id": "model_b",
+      "type": "backend",
+      "label": "Model B (Behavior)",
+      "sublabel": "20 features",
+      "stage": 3,
+      "row": 2,
+      "tag": "Behavioral"
+    },
+    {
+      "id": "shap",
+      "type": "backend",
+      "label": "SHAP Explainer",
+      "sublabel": "TreeExplainer XAI",
+      "stage": 4,
+      "row": 0,
+      "tag": "rationales"
+    },
+    {
+      "id": "score",
+      "type": "backend",
+      "label": "Calibrated Score",
+      "sublabel": "300\u2013900 bureau scale",
+      "stage": 4,
+      "row": 1,
+      "tag": "Risk Band"
+    },
+    {
+      "id": "memo",
+      "type": "backend",
+      "label": "Audit Memo",
+      "sublabel": "ReportLab PDF",
+      "stage": 4,
+      "row": 2,
+      "tag": "SHA-256"
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow_ingest_qual",
+      "from": "raw_fip",
+      "to": "quality",
+      "label": "date span",
+      "route": "vertical-channel",
+      "channelX": 175
+    },
+    {
+      "id": "flow_ingest_clean",
+      "from": "raw_fip",
+      "to": "cleaner",
+      "label": "bank JSON",
+      "variant": "emphasis",
+      "route": "straight"
+    },
+    {
+      "id": "flow_ingest_bnc",
+      "from": "raw_fip",
+      "to": "bounces",
+      "label": "narrations",
+      "route": "vertical-channel"
+    },
+    {
+      "id": "flow_qual_vec",
+      "from": "quality",
+      "to": "vector",
+      "label": "quality score",
+      "route": "vertical-channel",
+      "channelX": 385
+    },
+    {
+      "id": "flow_clean_vec",
+      "from": "cleaner",
+      "to": "vector",
+      "label": "clean txns",
+      "variant": "emphasis",
+      "route": "straight"
+    },
+    {
+      "id": "flow_bnc_vec",
+      "from": "bounces",
+      "to": "vector",
+      "label": "bounce count",
+      "route": "vertical-channel"
+    },
+    {
+      "id": "flow_vec_a",
+      "from": "vector",
+      "to": "model_a",
+      "label": "13 bureau",
+      "route": "vertical-channel"
+    },
+    {
+      "id": "flow_vec_b",
+      "from": "vector",
+      "to": "model_b",
+      "label": "20 banking",
+      "route": "vertical-channel"
+    },
+    {
+      "id": "flow_a_blend",
+      "from": "model_a",
+      "to": "blend",
+      "label": "prob A",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "flow_b_blend",
+      "from": "model_b",
+      "to": "blend",
+      "label": "prob B",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "labelDy": -24
+    },
+    {
+      "id": "flow_a_shap",
+      "from": "model_a",
+      "to": "shap",
+      "label": "Shapley values",
+      "route": "straight"
+    },
+    {
+      "id": "flow_blend_score",
+      "from": "blend",
+      "to": "score",
+      "label": "300-900 score",
+      "variant": "emphasis",
+      "route": "straight"
+    },
+    {
+      "id": "flow_score_memo",
+      "from": "score",
+      "to": "memo",
+      "label": "audit PDF",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Data Sanitization",
+      "items": [
+        "Transactions deduplicated via SHA-256 hashes",
+        "72-hour sliding window matches failed debit reversals to prevent DTI distortion",
+        "Regex parser isolates outward NACH/ECS loan default events"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Dual-Model Architecture",
+      "items": [
+        "Model A (13 features) trained on CIBIL bureau loan defaults",
+        "Model B (20 features) trained on synthetic behavioral statements for thin files",
+        "Dynamic profile blending: Salaried (80/20), Behavioral Risk (10/90), Gig (40/60)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Explainability & Audit",
+      "items": [
+        "SHAP TreeExplainer maps top 3 positive and negative drivers to plain-English rationales",
+        "Probabilities mapped to 300\u2013900 credit bureau scale",
+        "ReportLab compiles tamper-proof PDF stamped with SHA-256 hash for legal retention"
+      ]
+    }
+  ]
+}

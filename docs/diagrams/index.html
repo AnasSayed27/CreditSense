@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CreditSense — Complete 5-Diagram Archify Architecture Suite</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: #111827;
+      --card-border: #1f2937;
+      --text-main: #f9fafb;
+      --text-sub: #9ca3af;
+      --accent: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-purple: #8b5cf6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container { max-width: 1080px; width: 100%; }
+    header { text-align: center; margin-bottom: 40px; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 10px; }
+    p.lead { font-size: 16px; color: var(--text-sub); max-width: 680px; margin: 0 auto; line-height: 1.5; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -10px rgba(59, 130, 246, 0.25);
+    }
+    .card-num { font-size: 12px; font-weight: 700; color: var(--accent-cyan); text-transform: uppercase; margin-bottom: 8px; }
+    .card-title { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .card-desc { font-size: 13.5px; color: var(--text-sub); line-height: 1.5; margin-bottom: 16px; flex: 1; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.06); color: var(--text-sub); }
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-open:hover { background: #2563eb; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Archify v2.17 Showcase Suite</span>
+      <h1>CreditSense Architecture Blueprint</h1>
+      <p class="lead">5 interactive, compiled diagrams designed to give you 100% technical ownership and interview defense mastery across System Design, API Protocols, ML Engineering, and Fintech Regulations.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Diagram 1 -->
+      <div class="card">
+        <div>
+          <div class="card-num" style="color:var(--accent);">Diagram 01 • Architecture</div>
+          <div class="card-title">System & Trust Boundaries</div>
+          <div class="card-desc">Maps the 12 core components, client ingress, FastAPI perimeter, storage layer, and the external RBI Account Aggregator (AA) network.</div>
+          <div class="card-tags">
+            <span class="tag">FastAPI :8080</span>
+            <span class="tag">RBI AA Network</span>
+            <span class="tag">Setu FIU</span>
+            <span class="tag">Trust Boundaries</span>
+          </div>
+        </div>
+        <a class="btn-open" href="creditsense-architecture.html">Open Diagram #1 →</a>
+      </div>
+
+      <!-- Diagram 2 -->
+      <div class="card">
+        <div>
+          <div class="card-num" style="color:var(--accent-cyan);">Diagram 02 • Sequence</div>
+          <div class="card-title">AA Protocol & Scoring Flow</div>
+          <div class="card-desc">Choreographs the temporal flow across 7 actors: VUA consent initiation, OTP authorization, HMAC-SHA256 webhook, and synchronous scoring.</div>
+          <div class="card-tags">
+            <span class="tag">OAuth2</span>
+            <span class="tag">HMAC-SHA256</span>
+            <span class="tag">Two-Step FI Session</span>
+            <span class="tag">Async Webhook</span>
+          </div>
+        </div>
+        <a class="btn-open" href="creditsense-sequence.html" style="background:var(--accent-cyan);">Open Diagram #2 →</a>
+      </div>
+
+      <!-- Diagram 3 -->
+      <div class="card">
+        <div>
+          <div class="card-num" style="color:var(--accent-emerald);">Diagram 03 • Data Flow</div>
+          <div class="card-title">Feature Pipeline & SHAP Lineage</div>
+          <div class="card-desc">Tracks data lineage across 5 stages: FIP-2 sanitization, 72h reversal matching, 20-D vector extraction, dual XGBoost, and SHAP XAI rationales.</div>
+          <div class="card-tags">
+            <span class="tag">72h Reversals</span>
+            <span class="tag">20-D Vectors</span>
+            <span class="tag">Dual XGBoost</span>
+            <span class="tag">SHAP TreeExplainer</span>
+          </div>
+        </div>
+        <a class="btn-open" href="creditsense-dataflow.html" style="background:var(--accent-emerald);">Open Diagram #3 →</a>
+      </div>
+
+      <!-- Diagram 4 -->
+      <div class="card">
+        <div>
+          <div class="card-num" style="color:var(--accent-amber);">Diagram 04 • Lifecycle</div>
+          <div class="card-title">Underwriting State Machine</div>
+          <div class="card-desc">Models the operational state machine across 3 swimlanes, including bank FIP packaging exponential backoff, zero-floor clamping, and DPDP revocation.</div>
+          <div class="card-tags">
+            <span class="tag">Bounded Backoff</span>
+            <span class="tag">Score 300 Floor</span>
+            <span class="tag">DPDP Right to Erasure</span>
+            <span class="tag">RBI 7-Yr Audit</span>
+          </div>
+        </div>
+        <a class="btn-open" href="creditsense-lifecycle.html" style="background:var(--accent-amber); color:#000;">Open Diagram #4 →</a>
+      </div>
+
+      <!-- Diagram 5 -->
+      <div class="card">
+        <div>
+          <div class="card-num" style="color:var(--accent-purple);">Diagram 05 • Workflow</div>
+          <div class="card-title">Underwriter Decision Gates</div>
+          <div class="card-desc">Details the business rule policy engine: hard knockout auto-declines (bounces >= 3), continuous ML risk routing, and underwriter review desk.</div>
+          <div class="card-tags">
+            <span class="tag">Hard Knockouts</span>
+            <span class="tag">Underwriter Desk</span>
+            <span class="tag">Risk Banding</span>
+            <span class="tag">CI/CD Model Freeze</span>
+          </div>
+        </div>
+        <a class="btn-open" href="creditsense-workflow.html" style="background:var(--accent-purple);">Open Diagram #5 →</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

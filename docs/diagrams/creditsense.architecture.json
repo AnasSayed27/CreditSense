@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CreditSense \u2014 Enterprise System & Trust Boundary Architecture",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "scoring-pipeline",
+        "label": "ML Scoring Pipeline",
+        "focus": [
+          "lender",
+          "api",
+          "cleaner",
+          "features",
+          "model",
+          "enrichment",
+          "report"
+        ],
+        "note": "Follow incoming loan underwriting from API ingress through feature extraction to dual XGBoost inference and PDF memo generation."
+      },
+      {
+        "id": "account-aggregator",
+        "label": "RBI Account Aggregator Ingress",
+        "focus": [
+          "borrower",
+          "consent",
+          "setu_aa",
+          "bank_fips",
+          "api"
+        ],
+        "note": "Trace user consent and banking statement retrieval across the regulated RBI AA ecosystem."
+      },
+      {
+        "id": "state-and-models",
+        "label": "State and Model Artifacts",
+        "focus": [
+          "storage",
+          "model",
+          "report"
+        ],
+        "note": "Inspect XGBoost UBJ booster loading and in-memory score storage."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "borrower",
+      "type": "external",
+      "label": "Borrower Mobile",
+      "sublabel": "Onemoney AA VUA",
+      "pos": [
+        50,
+        100
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "consent",
+      "type": "backend",
+      "label": "Consent Service",
+      "sublabel": "app/consent.py",
+      "pos": [
+        280,
+        100
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "setu_aa",
+      "type": "cloud",
+      "label": "Setu AA Gateway",
+      "sublabel": "fiu-sandbox.setu.co",
+      "pos": [
+        510,
+        100
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "bank_fips",
+      "type": "external",
+      "label": "Banking FIPs",
+      "sublabel": "HDFC / ICICI / SBI",
+      "pos": [
+        740,
+        100
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "lender",
+      "type": "frontend",
+      "label": "Lender Portal",
+      "sublabel": "demo.py & REST",
+      "pos": [
+        50,
+        250
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI Gateway",
+      "sublabel": "app/main.py :8080",
+      "pos": [
+        280,
+        250
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "tag": "REST + HMAC"
+    },
+    {
+      "id": "cleaner",
+      "type": "backend",
+      "label": "Statement Cleaner",
+      "sublabel": "app/cleaner.py",
+      "pos": [
+        510,
+        250
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "features",
+      "type": "backend",
+      "label": "Feature Engine",
+      "sublabel": "app/features.py",
+      "pos": [
+        740,
+        250
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "tag": "20-D vector"
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "State & UBJ Store",
+      "sublabel": "_score_store & models",
+      "pos": [
+        50,
+        400
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "report",
+      "type": "backend",
+      "label": "PDF Generator",
+      "sublabel": "app/report.py",
+      "pos": [
+        280,
+        400
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "tag": "SHA-256 stamped"
+    },
+    {
+      "id": "enrichment",
+      "type": "backend",
+      "label": "Enrichment & DPDP",
+      "sublabel": "app/enrichment.py",
+      "pos": [
+        510,
+        400
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "model",
+      "type": "backend",
+      "label": "Dual XGBoost & SHAP",
+      "sublabel": "app/model.py",
+      "pos": [
+        740,
+        400
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "tag": "CIBIL + Synthetic"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "CreditSense Application Perimeter",
+      "wraps": [
+        "consent",
+        "api",
+        "cleaner",
+        "features",
+        "storage",
+        "report",
+        "enrichment",
+        "model"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "RBI Account Aggregator Network",
+      "wraps": [
+        "setu_aa",
+        "bank_fips"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "borrower-to-consent",
+      "from": "borrower",
+      "to": "consent",
+      "label": "OTP consent"
+    },
+    {
+      "id": "consent-to-setu",
+      "from": "consent",
+      "to": "setu_aa",
+      "label": "manage session"
+    },
+    {
+      "id": "setu-to-banks",
+      "from": "setu_aa",
+      "to": "bank_fips",
+      "label": "fetch FIP-2"
+    },
+    {
+      "id": "lender-to-api",
+      "from": "lender",
+      "to": "api",
+      "label": "POST /score",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-to-cleaner",
+      "from": "api",
+      "to": "cleaner"
+    },
+    {
+      "id": "cleaner-to-features",
+      "from": "cleaner",
+      "to": "features"
+    },
+    {
+      "id": "features-to-model",
+      "from": "features",
+      "to": "model",
+      "label": "20-D vector",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelDy": 24
+    },
+    {
+      "id": "model-to-enrichment",
+      "from": "model",
+      "to": "enrichment"
+    },
+    {
+      "id": "enrichment-to-report",
+      "from": "enrichment",
+      "to": "report"
+    },
+    {
+      "id": "report-to-storage",
+      "from": "report",
+      "to": "storage",
+      "label": "audit record"
+    },
+    {
+      "id": "report-to-lender",
+      "from": "report",
+      "to": "lender",
+      "label": "PDF memo",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Ingress & Edge",
+      "items": [
+        "Borrower authorizes VUA consent inside Onemoney AA webview",
+        "Lender submits synchronous underwriting requests via FastAPI",
+        "Setu webhooks deliver consent approval events via HMAC-SHA256"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "ML Ensemble & Explainability",
+      "items": [
+        "Model A (13 bureau features) + Model B (20 banking features)",
+        "Dynamic blending: Formal (80/20), Behavioral Risk (10/90), Gig (40/60)",
+        "SHAP TreeExplainer outputs local Shapley rationales for underwriter clarity"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Security & Compliance",
+      "items": [
+        "End-to-end encrypted FIP-2 financial statements directly from bank FIPs",
+        "SHA-256 cryptographic stamp embedded in ReportLab audit memos",
+        "Audit Finding F3-01: In-memory state externalized to PostgreSQL for RBI 7-year audit retention"
+      ]
+    }
+  ]
+}
